@@ -1,0 +1,159 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/client"
+}
+
+datasource db {
+  provider = "postgresql"
+  schemas  = ["pk", "_core"]
+}
+
+// ══════════════════════════════════════════════════
+// pk schema — Business OS domain models
+// ══════════════════════════════════════════════════
+
+model ObjectType {
+  id         String           @id @default(uuid())
+  name       String           @unique
+  attributes Json             @default("[]")
+  objects    BusinessObject[]
+  createdAt  DateTime         @default(now())
+  updatedAt  DateTime         @updatedAt
+  @@map("object_types")
+  @@schema("pk")
+}
+
+model BusinessObject {
+  id         String     @id @default(uuid())
+  typeId     String
+  type       ObjectType @relation(fields: [typeId], references: [id])
+  attributes Json       @default("{}")
+  createdAt  DateTime   @default(now())
+  updatedAt  DateTime   @updatedAt
+  events     Event[]
+  decisions  Decision[]
+  @@map("business_objects")
+  @@schema("pk")
+}
+
+model Event {
+  id        String          @id @default(uuid())
+  objectId  String?
+  object    BusinessObject? @relation(fields: [objectId], references: [id])
+  action    String
+  actor     String
+  summary   String?
+  metadata  Json?
+  createdAt DateTime        @default(now())
+  @@map("events")
+  @@schema("pk")
+}
+
+model Decision {
+  id         String          @id @default(uuid())
+  objectId   String
+  object     BusinessObject  @relation(fields: [objectId], references: [id])
+  field      String
+  oldValue   Json?
+  newValue   Json
+  reason     String
+  proposedBy String
+  approvedBy String?
+  status     String          @default("pending")
+  validUntil DateTime?
+  createdAt  DateTime        @default(now())
+  @@map("decisions")
+  @@schema("pk")
+}
+
+model Rule {
+  id            String   @id @default(uuid())
+  name          String
+  objectType    String
+  condition     Json     @default("{}")
+  autonomyLevel Int      @default(0)
+  actions       String[]
+  priority      Int      @default(0)
+  enabled       Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  @@map("rules")
+  @@schema("pk")
+}
+
+model Proposal {
+  id         String   @id @default(uuid())
+  agentId    String
+  objectId   String
+  action     String
+  payload    Json
+  reasoning  String
+  status     String   @default("pending")
+  reviewedBy String?
+  reviewedAt DateTime?
+  createdAt  DateTime @default(now())
+  @@map("proposals")
+  @@schema("pk")
+}
+
+// ══════════════════════════════════════════════════
+// _core schema — multi-tenant system tables
+// ══════════════════════════════════════════════════
+
+model Tenant {
+  id        String         @id @default(uuid())
+  key       String         @unique
+  name      String
+  schema    String         @unique
+  domain    String?        @unique
+  config    Json           @default("{}")
+  plugins   TenantPlugin[]
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+  @@map("tenants")
+  @@schema("_core")
+}
+
+model PluginDefinition {
+  id           String         @id @default(uuid())
+  name         String         @unique
+  version      String
+  path         String
+  description  String?
+  dependencies Json           @default("[]")
+  hooks        Json           @default("[]")
+  objectTypes  Json           @default("[]")
+  rules        Json           @default("[]")
+  enabled      Boolean        @default(true)
+  tenants      TenantPlugin[]
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+  @@map("plugin_definitions")
+  @@schema("_core")
+}
+
+model TenantPlugin {
+  id          String   @id @default(uuid())
+  tenantId    String
+  tenant      Tenant   @relation(fields: [tenantId], references: [id])
+  pluginId    String
+  plugin      PluginDefinition @relation(fields: [pluginId], references: [id])
+  config      Json     @default("{}")
+  active      Boolean  @default(false)
+  activatedAt DateTime?
+  @@unique([tenantId, pluginId])
+  @@map("tenant_plugins")
+  @@schema("_core")
+}
+
+model Migration {
+  id        String   @id @default(uuid())
+  plugin    String
+  version   String
+  tenantKey String
+  appliedAt DateTime @default(now())
+  checksum  String
+  @@unique([plugin, version, tenantKey])
+  @@map("migrations")
+  @@schema("_core")
+}
