@@ -60,13 +60,6 @@
       "static/chunks/619-ba102abea3e3d0e4.js",
       "static/chunks/app/club/page-cc6d2673829ccbee.js"
     ],
-    "/club/tiers/page": [
-      "static/chunks/webpack-c13759e700a35798.js",
-      "static/chunks/4bd1b696-c023c6e3521b1417.js",
-      "static/chunks/255-7227f77fb603da6c.js",
-      "static/chunks/main-app-13897f2e206b16e7.js",
-      "static/chunks/app/club/tiers/page-87a8c25b7a9f2819.js"
-    ],
     "/page": [
       "static/chunks/webpack-c13759e700a35798.js",
       "static/chunks/4bd1b696-c023c6e3521b1417.js",
@@ -74,6 +67,13 @@
       "static/chunks/main-app-13897f2e206b16e7.js",
       "static/chunks/619-ba102abea3e3d0e4.js",
       "static/chunks/app/page-cc6d2673829ccbee.js"
+    ],
+    "/club/tiers/page": [
+      "static/chunks/webpack-c13759e700a35798.js",
+      "static/chunks/4bd1b696-c023c6e3521b1417.js",
+      "static/chunks/255-7227f77fb603da6c.js",
+      "static/chunks/main-app-13897f2e206b16e7.js",
+      "static/chunks/app/club/tiers/page-87a8c25b7a9f2819.js"
     ]
   }
 }

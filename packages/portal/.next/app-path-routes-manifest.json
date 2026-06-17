@@ -6,6 +6,6 @@
   "/club/gift/page": "/club/gift",
   "/club/join/page": "/club/join",
   "/club/page": "/club",
-  "/club/tiers/page": "/club/tiers",
-  "/page": "/"
+  "/page": "/",
+  "/club/tiers/page": "/club/tiers"
 }

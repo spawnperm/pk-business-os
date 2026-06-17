@@ -99,7 +99,7 @@
         "transform": "lodash/{{member}}"
       }
     },
-    "outputFileTracingRoot": "C:\\Projects\\pk",
+    "outputFileTracingRoot": "C:\\Projects\\pk\\",
     "experimental": {
       "useSkewCookie": false,
       "cacheLife": {
@@ -289,7 +289,7 @@
     "bundlePagesRouterDependencies": false,
     "configFileName": "next.config.js",
     "turbopack": {
-      "root": "C:\\Projects\\pk"
+      "root": "C:\\Projects\\pk\\"
     },
     "_originalRewrites": {
       "beforeFiles": [],
