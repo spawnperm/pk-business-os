@@ -30,12 +30,21 @@ services:
   core-api:
     build: ./packages/core
     container_name: pk-core
-    ports: ["${CORE_API_PORT}:4000"]
+    ports: ["${CORE_API_PORT:-4000}:4000"]
     depends_on:
       postgres: { condition: service_healthy }
     env_file: .env
     environment:
       DATABASE_URL: postgresql://${PG_USER}:${PG_PASSWORD}@postgres:5432/${PG_DB}?schema=pk
+
+  portal:
+    build: ./packages/portal
+    container_name: pk-portal
+    ports: ["3000:3000"]
+    depends_on:
+      core-api: { condition: service_started }
+    environment:
+      NEXT_PUBLIC_CORE_API_URL: http://localhost:4000
 
 volumes:
   pgdata:
