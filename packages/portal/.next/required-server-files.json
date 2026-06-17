@@ -99,7 +99,7 @@
         "transform": "lodash/{{member}}"
       }
     },
-    "outputFileTracingRoot": "C:\\Projects\\pk\\packages\\portal",
+    "outputFileTracingRoot": "C:\\Projects\\pk",
     "experimental": {
       "useSkewCookie": false,
       "cacheLife": {
@@ -289,7 +289,7 @@
     "bundlePagesRouterDependencies": false,
     "configFileName": "next.config.js",
     "turbopack": {
-      "root": "C:\\Projects\\pk\\packages\\portal"
+      "root": "C:\\Projects\\pk"
     },
     "_originalRewrites": {
       "beforeFiles": [],
@@ -303,7 +303,7 @@
     }
   },
   "appDir": "C:\\Projects\\pk\\packages\\portal",
-  "relativeAppDir": "",
+  "relativeAppDir": "packages\\portal",
   "files": [
     ".next\\routes-manifest.json",
     ".next\\server\\pages-manifest.json",

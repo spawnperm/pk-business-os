@@ -1,12 +1,11 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   async rewrites() {
+    const apiUrl = process.env.CORE_API_URL || 'http://localhost:4000';
     return [
-      {
-        source: '/api/:path*',
-        destination: 'http://localhost:4000/api/v1/:path*',
-      },
+      { source: '/api/:path*', destination: `${apiUrl}/api/v1/:path*` },
     ];
   },
 };
+
 module.exports = nextConfig;

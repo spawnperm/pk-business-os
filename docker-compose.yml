@@ -7,6 +7,7 @@ services:
     ports: ["5432:5432"]
     volumes:
       - pgdata:/var/lib/postgresql/data
+      - ./infra/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql
     env_file: .env
     environment:
       POSTGRES_DB: ${PG_DB}
@@ -44,6 +45,7 @@ services:
     depends_on:
       core-api: { condition: service_started }
     environment:
+      CORE_API_URL: http://core-api:4000
       NEXT_PUBLIC_CORE_API_URL: http://localhost:4000
 
   gitea:
