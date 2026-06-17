@@ -1,4 +1,6 @@
-export const objectTypes = [
+import type { ObjectTypeDef } from 'plugin-sdk';
+
+export const objectTypes: ObjectTypeDef[] = [
   {
     name: 'member',
     attributes: [

@@ -7,7 +7,9 @@
     "build": "tsc",
     "dev": "tsc --watch"
   },
-  "dependencies": {},
+  "dependencies": {
+    "plugin-sdk": "*"
+  },
   "devDependencies": {
     "typescript": "^5.8.0"
   }
