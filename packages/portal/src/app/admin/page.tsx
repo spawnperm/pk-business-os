@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import * as React from "react";
 import { 
@@ -779,7 +779,7 @@ export default function CommunityAdminPage() {
                 title={sidebarCollapsed ? item.title : undefined}
               >
                 <div className="relative shrink-0">
-                  <Icon className={`h-4.5 w-4.5 ${item.isAi && !isActive ? "text-[#FF5A36] animate-pulse" : ""}`} />
+                  <Icon className={`h-4 w-4 ${item.isAi && !isActive ? "text-[#FF5A36] animate-pulse" : ""}`} />
                   {item.isAi && (
                     <span className="absolute -top-1 -right-1 flex h-2 w-2">
                       <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-orange-400 opacity-75"></span>
@@ -799,7 +799,7 @@ export default function CommunityAdminPage() {
                 className="p-2 rounded-xl hover:bg-slate-100 text-slate-400 hover:text-slate-800 transition-all cursor-pointer"
                 title="Развернуть меню"
               >
-                <ChevronRight className="h-4.5 w-4.5" />
+                <ChevronRight className="h-4 w-4" />
               </button>
             </div>
           )}
@@ -956,7 +956,7 @@ export default function CommunityAdminPage() {
               className="p-2 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-600 hover:text-[#FF5A36] hover:border-orange-200 transition-all cursor-pointer flex items-center justify-center shadow-sm shrink-0"
               title={sidebarCollapsed ? "Развернуть боковое меню" : "Свернуть боковое меню"}
             >
-              <LayoutGrid className={`h-4.5 w-4.5 transition-transform duration-300 ${sidebarCollapsed ? "rotate-90 text-[#FF5A36]" : ""}`} />
+              <LayoutGrid className={`h-4 w-4 transition-transform duration-300 ${sidebarCollapsed ? "rotate-90 text-[#FF5A36]" : ""}`} />
             </button>
 
             <div className="flex md:hidden items-center gap-2.5 cursor-pointer">
@@ -1031,7 +1031,7 @@ export default function CommunityAdminPage() {
                 className="relative cursor-pointer hover:bg-slate-100 p-2 rounded-full transition-colors group"
                 title="Чат поддержки"
               >
-                <MessageSquare className="h-4.5 w-4.5 text-slate-500 group-hover:text-[#FF5A36] transition-colors" />
+                <MessageSquare className="h-4 w-4 text-slate-500 group-hover:text-[#FF5A36] transition-colors" />
                 <span className="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-emerald-500" />
               </div>
 
@@ -1044,7 +1044,7 @@ export default function CommunityAdminPage() {
                 className="relative cursor-pointer hover:bg-slate-100 p-2 rounded-full transition-colors group"
                 title="Корзина маркетплейса"
               >
-                <ShoppingCart className="h-4.5 w-4.5 text-slate-500 group-hover:text-[#FF5A36] transition-colors" />
+                <ShoppingCart className="h-4 w-4 text-slate-500 group-hover:text-[#FF5A36] transition-colors" />
                 <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-[#FF5A36] text-[9px] font-bold text-white">
                   {marketplaceItems.filter(i => i.installed).length || 2}
                 </span>
@@ -1052,7 +1052,7 @@ export default function CommunityAdminPage() {
 
               {/* Quick notification bell */}
               <div className="relative cursor-pointer hover:bg-slate-100 p-2 rounded-full transition-colors">
-                <Bell className="h-4.5 w-4.5 text-slate-500" />
+                <Bell className="h-4 w-4 text-slate-500" />
                 <span className="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-rose-500" />
               </div>
 
@@ -1116,7 +1116,7 @@ export default function CommunityAdminPage() {
                           : "text-slate-600 hover:bg-slate-50"
                       }`}
                     >
-                      <item.icon className="h-4.5 w-4.5" />
+                      <item.icon className="h-4 w-4" />
                       <span>{item.title}</span>
                     </button>
                   ))}
@@ -1675,7 +1675,7 @@ export default function CommunityAdminPage() {
                     <div className="bg-white rounded-2xl shadow-sm border border-slate-200">
                       <div className="p-5 border-b border-rose-100 flex items-center justify-between bg-rose-50/50 rounded-t-2xl">
                         <div className="flex items-center gap-2">
-                          <Sliders className="h-4.5 w-4.5 text-[#FF5A36]" />
+                          <Sliders className="h-4 w-4 text-[#FF5A36]" />
                           <div>
                             <h4 className="text-xs font-black tracking-wider text-slate-800 uppercase">Администрирование реестра (CRM & Доступы)</h4>
                             <p className="text-[10px] text-slate-400">Быстрый контроль статусов блокировок, ролей и удалений участников</p>
@@ -3086,7 +3086,7 @@ export default function CommunityAdminPage() {
                       ))}
                       {chatLoading && (
                         <div className="flex items-center gap-1.5 text-[10px] text-slate-400 italic">
-                          <Loader2 className="h-4.5 w-4.5 animate-spin text-[#FF5A36]" />
+                          <Loader2 className="h-4 w-4 animate-spin text-[#FF5A36]" />
                           <span>Анализатор Литературный дом формулирует тезисы... (+5 Coins начисляются)</span>
                         </div>
                       )}
@@ -3462,3 +3462,4 @@ export default function CommunityAdminPage() {
     </div>
   );
 }
+
