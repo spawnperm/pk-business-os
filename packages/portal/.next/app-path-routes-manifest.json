@@ -1,17 +1,17 @@
 {
   "/_not-found/page": "/_not-found",
   "/about/page": "/about",
+  "/admin/inbox/page": "/admin/inbox",
   "/admin/page": "/admin",
   "/admin/members/page": "/admin/members",
-  "/admin/inbox/page": "/admin/inbox",
   "/club/gift/page": "/club/gift",
   "/club/join/page": "/club/join",
+  "/club/tiers/page": "/club/tiers",
   "/club/page": "/club",
   "/events/page": "/events",
-  "/club/tiers/page": "/club/tiers",
-  "/page": "/",
-  "/news/page": "/news",
   "/help/page": "/help",
-  "/store/page": "/store",
-  "/search/page": "/search"
+  "/page": "/",
+  "/search/page": "/search",
+  "/news/page": "/news",
+  "/store/page": "/store"
 }
