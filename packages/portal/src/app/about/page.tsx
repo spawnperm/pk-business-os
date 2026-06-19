@@ -1,0 +1,2 @@
+export default function AboutPage() { return <div className="container mx-auto px-4 py-16 max-w-3xl"><h1 className="text-3xl font-bold mb-4">О музее</h1><p className="text-muted-foreground leading-relaxed">Литературный музей Пермского края — пространство, где оживает слово. Мы собираем, храним и популяризируем литературное наследие Прикамья.</p><div className="mt-8 space-y-4 text-sm"><div><h3 className="font-semibold">Адрес</h3><p className="text-muted-foreground">г. Пермь, ул. Сибирская, 24</p></div></div></div> }
+

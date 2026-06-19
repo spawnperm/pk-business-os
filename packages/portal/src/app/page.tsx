@@ -2,7 +2,7 @@ import Link from "next/link"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 
 const sections = [
-  { href: "/club", title: "Клуб друзей", desc: "Привилегии, скидки, закрытые мероприятия для ценителей литературы" },
+  { href: "/club", title: "Книжная полка", desc: "Классика русской литературы, подписки" },
   { href: "/events", title: "События", desc: "Лекции, мастер-классы, квесты, поэтические вечера и читки" },
   { href: "/store", title: "Книжный магазин", desc: "Книги местных авторов, сувениры, лимитированные издания" },
 ]

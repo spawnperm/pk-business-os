@@ -16,7 +16,7 @@ export default async function MembersPage() {
 
   return (
     <div className="container mx-auto px-4 py-16 max-w-4xl">
-      <h1 className="text-3xl font-bold mb-8 text-amber-900">Члены клуба</h1>
+      <h1 className="text-3xl font-bold mb-8 text-amber-900">Читатели</h1>
       {members.length === 0 ? (
         <div className="p-8 bg-white border rounded-lg text-center text-stone-500">
           Пока нет участников

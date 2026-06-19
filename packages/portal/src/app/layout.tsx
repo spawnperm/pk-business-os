@@ -16,7 +16,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               Литературный дом
             </a>
             <nav className="flex gap-6 text-sm uppercase tracking-wide">
-              <a href="/club" className="hover:text-amber-700">Клуб</a>
+              <a href="/club" className="hover:text-amber-700">Книжная полка</a>
               <a href="/events" className="hover:text-amber-700">События</a>
               <a href="/store" className="hover:text-amber-700">Магазин</a>
               <a href="/admin" className="hover:text-amber-700">Админ</a>
