@@ -997,7 +997,7 @@ export default function ClubPage() {
                         const title = typeof item === 'string' ? item : item.t
                         const hasDirect = typeof item === 'object' && item.u
                         const isIlibrary = authorData.fullWorks.indexOf('ilibrary.ru') >= 0
-                        const url = hasDirect ? item.u : '/findbook/index.html?t=' + encodeURIComponent(title) + '&a=' + encodeURIComponent(authorData.author.replace(/[()].*$/, '').trim()) + '&p=' + encodeURIComponent(authorData.fullWorks)
+                        const url = hasDirect ? item.u : 'https://www.google.com/search?q=' + encodeURIComponent('читать "' + title + '" ' + authorData.author.replace(/[()].*$/, '').trim() + ' онлайн')
                         return (
                         <a key={title} href={url} target="_blank" rel="noopener noreferrer"
                           className={`px-2.5 py-1 rounded-md text-xs inline-block transition-colors ${search && title.toLowerCase().includes(search.toLowerCase()) && !authorData.author.toLowerCase().includes(search.toLowerCase()) ? 'bg-amber-600/30 text-amber-200 border border-amber-500/30' : 'bg-white/5 text-amber-100/70 hover:bg-white/10 hover:text-amber-200'}`}>
