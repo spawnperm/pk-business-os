@@ -1,17 +1,17 @@
 {
   "/_not-found/page": "app/_not-found/page.js",
   "/about/page": "app/about/page.js",
-  "/admin/members/page": "app/admin/members/page.js",
-  "/club/gift/page": "app/club/gift/page.js",
   "/admin/page": "app/admin/page.js",
-  "/club/join/page": "app/club/join/page.js",
+  "/admin/members/page": "app/admin/members/page.js",
   "/admin/inbox/page": "app/admin/inbox/page.js",
-  "/club/tiers/page": "app/club/tiers/page.js",
-  "/events/page": "app/events/page.js",
+  "/club/gift/page": "app/club/gift/page.js",
+  "/club/join/page": "app/club/join/page.js",
   "/club/page": "app/club/page.js",
-  "/help/page": "app/help/page.js",
-  "/news/page": "app/news/page.js",
+  "/events/page": "app/events/page.js",
+  "/club/tiers/page": "app/club/tiers/page.js",
   "/page": "app/page.js",
-  "/search/page": "app/search/page.js",
-  "/store/page": "app/store/page.js"
+  "/news/page": "app/news/page.js",
+  "/help/page": "app/help/page.js",
+  "/store/page": "app/store/page.js",
+  "/search/page": "app/search/page.js"
 }
