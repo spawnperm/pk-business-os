@@ -1,0 +1,1 @@
+export default function ReviewsPage() { return <div className="container mx-auto px-4 py-16"><h1 className="text-3xl font-bold mb-4">Рецензии</h1><p className="text-muted-foreground">Рецензии на книги от читателей</p></div> }
