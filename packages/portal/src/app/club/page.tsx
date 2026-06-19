@@ -47,17 +47,27 @@ const AUTHORS = [
     author: 'Л.Н. Толстой',
     fullWorks: 'https://ilibrary.ru/author/tolstoy/index.html',
     novels: [
-      'Война и мир', 'Анна Каренина', 'Воскресение',
-      'Семейное счастие', 'Казаки', 'Детство. Отрочество. Юность',
+      { t: 'Война и мир', u: 'https://ilibrary.ru/text/11/index.html' },
+      { t: 'Анна Каренина', u: 'https://ilibrary.ru/text/2/index.html' },
+      { t: 'Воскресение', u: 'https://ilibrary.ru/text/15/index.html' },
+      'Семейное счастие',
+      { t: 'Казаки', u: 'https://ilibrary.ru/text/68/index.html' },
+      { t: 'Детство. Отрочество. Юность', u: 'https://ilibrary.ru/text/64/index.html' },
     ],
     stories: [
-      'Севастопольские рассказы', 'Утро помещика', 'Метель', 'Два гусара',
-      'Холстомер', 'Кавказский пленник', 'Поликушка', 'Смерть Ивана Ильича',
-      'Крейцерова соната', 'Дьявол', 'Отец Сергий', 'Хаджи-Мурат',
+      { t: 'Севастопольские рассказы', u: 'https://ilibrary.ru/text/67/index.html' },
+      'Утро помещика', 'Метель', 'Два гусара',
+      'Холстомер', 'Кавказский пленник', 'Поликушка',
+      { t: 'Смерть Ивана Ильича', u: 'https://ilibrary.ru/text/80/index.html' },
+      { t: 'Крейцерова соната', u: 'https://ilibrary.ru/text/81/index.html' },
+      'Дьявол', 'Отец Сергий',
+      { t: 'Хаджи-Мурат', u: 'https://ilibrary.ru/text/90/index.html' },
       'Много ли человеку земли нужно', 'Чем люди живы', 'Свечка',
       'Три смерти', 'Записки маркёра', 'Из записок князя Д. Нехлюдова',
       'Фальшивый купон', 'Алёша Горшок', 'Корней Васильев',
-      'За что?', 'После бала', 'Божеское и человеческое',
+      'За что?',
+      { t: 'После бала', u: 'https://ilibrary.ru/text/100/index.html' },
+      'Божеское и человеческое',
     ],
     drama: [
       'Власть тьмы', 'Плоды просвещения', 'Живой труп',
@@ -117,25 +127,40 @@ const AUTHORS = [
     author: 'А.П. Чехов',
     fullWorks: 'https://ilibrary.ru/author/chekhov/index.html',
     plays: [
-      'Чайка', 'Дядя Ваня', 'Три сестры', 'Вишнёвый сад',
+      { t: 'Чайка', u: 'https://ilibrary.ru/text/30/index.html' },
+      { t: 'Дядя Ваня', u: 'https://ilibrary.ru/text/31/index.html' },
+      { t: 'Три сестры', u: 'https://ilibrary.ru/text/32/index.html' },
+      { t: 'Вишнёвый сад', u: 'https://ilibrary.ru/text/33/index.html' },
       'Иванов', 'Леший', 'Платонов',
     ],
     stories: [
-      'Дама с собачкой', 'Палата №6', 'Человек в футляре',
-      'Крыжовник', 'О любви', 'Ионыч', 'Скучная история',
-      'Степь', 'Дуэль', 'Дом с мезонином', 'Анна на шее',
-      'Хамелеон', 'Толстый и тонкий', 'Лошадиная фамилия',
+      { t: 'Дама с собачкой', u: 'https://ilibrary.ru/text/34/index.html' },
+      { t: 'Палата №6', u: 'https://ilibrary.ru/text/35/index.html' },
+      { t: 'Человек в футляре', u: 'https://ilibrary.ru/text/36/index.html' },
+      'Крыжовник', 'О любви',
+      { t: 'Ионыч', u: 'https://ilibrary.ru/text/37/index.html' },
+      'Скучная история',
+      { t: 'Степь', u: 'https://ilibrary.ru/text/38/index.html' },
+      'Дуэль', 'Дом с мезонином', 'Анна на шее',
+      { t: 'Хамелеон', u: 'https://ilibrary.ru/text/42/index.html' },
+      'Толстый и тонкий', 'Лошадиная фамилия',
       'Смерть чиновника', 'Злоумышленник', 'Ванька',
-      'Каштанка', 'Белолобый', 'Мальчики',
+      { t: 'Каштанка', u: 'https://ilibrary.ru/text/41/index.html' },
+      'Белолобый', 'Мальчики',
     ],
   },
   {
     author: 'Ф.М. Достоевский',
     fullWorks: 'https://ru.wikipedia.org/wiki/Достоевский,_Фёдор',
     novels: [
-      'Преступление и наказание', 'Идиот', 'Братья Карамазовы',
-      'Бесы', 'Подросток', 'Униженные и оскорблённые',
-      'Игрок', 'Записки из мёртвого дома', 'Бедные люди',
+      { t: 'Преступление и наказание', u: 'https://ilibrary.ru/text/10/index.html' },
+      { t: 'Идиот', u: 'https://ilibrary.ru/text/14/index.html' },
+      { t: 'Братья Карамазовы', u: 'https://ilibrary.ru/text/13/index.html' },
+      { t: 'Бесы', u: 'https://ilibrary.ru/text/12/index.html' },
+      'Подросток', 'Униженные и оскорблённые',
+      { t: 'Игрок', u: 'https://ilibrary.ru/text/20/index.html' },
+      { t: 'Записки из мёртвого дома', u: 'https://ilibrary.ru/text/22/index.html' },
+      { t: 'Бедные люди', u: 'https://ilibrary.ru/text/21/index.html' },
     ],
     stories: [
       'Записки из подполья', 'Двойник', 'Белые ночи',
@@ -997,7 +1022,7 @@ export default function ClubPage() {
                         const title = typeof item === 'string' ? item : item.t
                         const hasDirect = typeof item === 'object' && item.u
                         const isIlibrary = authorData.fullWorks.indexOf('ilibrary.ru') >= 0
-                        const url = hasDirect ? item.u : 'https://www.google.com/search?q=' + encodeURIComponent('читать "' + title + '" ' + authorData.author.replace(/[()].*$/, '').trim() + ' онлайн')
+                        const url = hasDirect ? item.u : authorData.fullWorks
                         return (
                         <a key={title} href={url} target="_blank" rel="noopener noreferrer"
                           className={`px-2.5 py-1 rounded-md text-xs inline-block transition-colors ${search && title.toLowerCase().includes(search.toLowerCase()) && !authorData.author.toLowerCase().includes(search.toLowerCase()) ? 'bg-amber-600/30 text-amber-200 border border-amber-500/30' : 'bg-white/5 text-amber-100/70 hover:bg-white/10 hover:text-amber-200'}`}>
