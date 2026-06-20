@@ -2,7 +2,7 @@
 import { useState } from 'react'
 
 const items = [
-  { href: '/chat', label: 'Чат', anim: 'bounce', svg: 'M20 2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h2v5l5-5h9c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-9 7H7V7h4v2zm5 0h-2V7h2v2zm-5 4H7v-2h4v2zm5 0h-2v-2h2v2z' },
+  { href: '/chat', label: 'Чат', anim: 'bounce', icon: '💬' },
   { href: '/reviews', icon: '⭐', label: 'Рецензии', anim: 'rotate' },
   { href: '/profile/ffb6524e-e917-4459-bca6-0ff3ccc75764', icon: '👤', label: 'Профиль', anim: 'shake' },
   { href: '/search', icon: '🔍', label: 'Поиск', anim: 'wiggle' },
@@ -32,7 +32,13 @@ export default function Sidebar() {
             className={`flex items-center gap-3 px-3 py-2.5 text-sm hover:bg-amber-50 transition-colors whitespace-nowrap anim-${item.anim}`}
             title={collapsed ? item.label : undefined}
           >
-            <span className="text-base shrink-0 w-5 text-center">{item.icon}</span>
+            <span className="text-base shrink-0 w-5 text-center">
+              {item.svg ? (
+                <svg className="w-5 h-5 inline-block text-stone-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                  <path d={item.svg} />
+                </svg>
+              ) : item.icon}
+            </span>
             {!collapsed && <span className="text-stone-700 truncate">{item.label}</span>}
           </a>
         ))}

@@ -5,6 +5,7 @@ import Sidebar from '@/components/Sidebar';
 export const metadata: Metadata = {
   title: 'Литературный дом — Литературный музей Пермского края',
   description: 'Портал литературного музея Пермского края',
+  icons: { icon: '/favicon.svg' },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
