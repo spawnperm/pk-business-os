@@ -78,32 +78,48 @@ export default function ChatPage() {
     e.target.value = ''
   }
 
-  const findAnswer = (q: string): string | null => {
+  const findAnswer = (q: string): { found: boolean; text: string } => {
     const query = q.toLowerCase().trim()
     for (const [key, data] of Object.entries(BOOKS)) {
-      if (query.includes(key)) return `«${key.charAt(0).toUpperCase() + key.slice(1)}» — ${data.author}, ${data.year}.\n\n${data.desc}`
+      if (query.includes(key)) return { found: true, text: `📖 Эта книга есть на нашей книжной полке!\n\n«${key.charAt(0).toUpperCase() + key.slice(1)}» — ${data.author}, ${data.year}.\n\n${data.desc}` }
     }
-    const authors = ['пушкин', 'толстой', 'достоевский', 'чехов', 'гоголь', 'лермонтов', 'булгаков', 'тургенев', 'пелевин', 'солженицын']
+    const authors = ['пушкин', 'толстой', 'достоевский', 'чехов', 'гоголь', 'лермонтов', 'булгаков', 'тургенев', 'пелевин', 'солженицын', 'чехов', 'гончаров', 'островский']
     for (const author of authors) {
       if (query.includes(author)) {
         const books = Object.entries(BOOKS).filter(([, d]) => d.author.toLowerCase().includes(author))
-        if (books.length > 0) return `Произведения ${books[0][1].author}:\n${books.map(([n]) => '• ' + n.charAt(0).toUpperCase() + n.slice(1)).join('\n')}\n\nСпросите подробнее о любом из них.`
+        if (books.length > 0) return { found: true, text: `📖 Произведения ${books[0][1].author} есть на нашей книжной полке:\n${books.map(([n]) => '• ' + n.charAt(0).toUpperCase() + n.slice(1)).join('\n')}\n\nСпросите подробнее о любом из них.` }
       }
     }
-    return null
+    return { found: false, text: '' }
   }
 
   const webSearch = async (query: string): Promise<string> => {
     try {
-      const res = await fetch('https://api.duckduckgo.com/?q=' + encodeURIComponent(query + ' книга') + '&format=json&no_html=1&skip_disambig=1')
+      const res = await fetch('https://api.duckduckgo.com/?q=' + encodeURIComponent(query + ' книга') + '&format=json&no_html=1')
       const data = await res.json()
-      if (data.AbstractText) return data.AbstractText + (data.AbstractURL ? '\n\nИсточник: ' + data.AbstractURL : '')
-      if (data.RelatedTopics?.length > 0) {
-        const topic = data.RelatedTopics[0]
-        const text = typeof topic === 'object' ? topic.Text || topic.FirstURL || '' : topic
-        return text.substring(0, 500)
+      let result = ''
+
+      // Abstract
+      if (data.AbstractText) {
+        result += data.AbstractText
+        if (data.AbstractURL) result += '\n\n📎 Источник: ' + data.AbstractURL
       }
-      return ''
+
+      // Related topics
+      if (data.RelatedTopics?.length > 0) {
+        const topics = data.RelatedTopics.slice(0, 5)
+        for (const t of topics) {
+          const text = typeof t === 'object' ? t.Text : t
+          if (text && !result.includes(text)) result += '\n• ' + (typeof text === 'string' ? text.substring(0, 300) : '')
+        }
+      }
+
+      // Definition
+      if (data.Definition && data.Definition !== data.AbstractText) {
+        result += '\n\n📖 Определение: ' + data.Definition
+      }
+
+      return result || ''
     } catch { return '' }
   }
 
@@ -114,23 +130,24 @@ export default function ChatPage() {
     setMessages(prev => [...prev, { role: 'user', text: userText }])
     setLoading(true)
 
-    // Try local knowledge first
-    const localAnswer = findAnswer(userText)
-    if (localAnswer) {
+    const local = findAnswer(userText)
+    if (local.found) {
       setTimeout(() => {
-        setMessages(prev => [...prev, { role: 'ai', text: localAnswer + '\n\n_(из локальной базы знаний)_' }])
+        setMessages(prev => [...prev, { role: 'ai', text: local.text }])
         setLoading(false)
-      }, 500)
+      }, 400)
       return
     }
 
-    // Search the web
+    // Web search with "нет на полке" message
+    let msg = '🔍 Этой книги нет на нашей книжной полке. Ищу информацию в интернете...\n\n'
     const searchResult = await webSearch(userText)
     if (searchResult) {
-      setMessages(prev => [...prev, { role: 'ai', text: '🔍 Нашёл в интернете:\n\n' + searchResult }])
+      msg += searchResult
     } else {
-      setMessages(prev => [...prev, { role: 'ai', text: 'Я Библиотекарь — ваш ИИ-помощник. Я могу найти информацию о книгах, авторах и литературе в интернете. Попробуйте спросить о конкретной книге или писателе.' }])
+      msg += 'К сожалению, не удалось найти информацию об этом произведении. Попробуйте изменить запрос.'
     }
+    setMessages(prev => [...prev, { role: 'ai', text: msg }])
     setLoading(false)
   }
 
