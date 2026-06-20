@@ -1,7 +1,7 @@
 const buttons = [
   { href: "/social", icon: "📖", label: "Лента", anim: "pulse" },
   { href: "/club", icon: "📚", label: "Книжная полка", anim: "glow" },
-  { href: "/chat", icon: "💬", label: "Библиотекарь", anim: "bounce" },
+  { href: "/chat", label: "Библиотекарь", anim: "bounce", icon: <svg className="w-10 h-10 mb-3 text-stone-500 inline-block" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/><path d="M9 10h6"/><path d="M9 14h4"/><path d="M9 6h6"/></svg> },
 ]
 
 export default function HomePage() {
