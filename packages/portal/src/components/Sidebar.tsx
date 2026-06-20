@@ -22,7 +22,7 @@ export default function Sidebar() {
 
   return (
     <div
-      className={`fixed left-0 top-16 h-[calc(100vh-4rem)] z-40 transition-all duration-300 bg-white border-r border-stone-200 overflow-hidden flex flex-col ${collapsed ? 'w-12' : 'w-48'}`}
+      className={`fixed left-0 top-16 h-[calc(100vh-4rem)] z-40 transition-all duration-300 bg-card border-r border-border overflow-hidden flex flex-col ${collapsed ? 'w-12' : 'w-48'}`}
       onMouseEnter={() => setCollapsed(false)}
       onMouseLeave={() => setCollapsed(true)}
     >
@@ -32,23 +32,23 @@ export default function Sidebar() {
           <a
             key={item.href}
             href={item.href}
-            className={`flex items-center gap-3 px-3 py-2.5 text-sm hover:bg-amber-50 transition-colors whitespace-nowrap anim-${item.anim}`}
+            className={`flex items-center gap-3 px-3 py-2.5 text-sm hover:bg-muted transition-colors whitespace-nowrap anim-${item.anim}`}
             title={collapsed ? item.label : undefined}
           >
             <span className="text-base shrink-0 w-5 text-center">{item.icon}</span>
-            {!collapsed && <span className="text-stone-700 truncate">{item.label}</span>}
+            {!collapsed && <span className="text-foreground truncate">{item.label}</span>}
           </a>
         ))}
       </div>
 
       {/* Settings at bottom */}
-      <div className="border-t border-stone-200 shrink-0">
-        <a href="/settings"
-          className={`flex items-center gap-3 px-3 py-2.5 text-sm hover:bg-amber-50 transition-colors anim-spin ${collapsed ? 'justify-center' : ''}`}
+      <div className="border-t border-border shrink-0">
+        <button onClick={() => window.location.href='/settings'}
+          className={`w-full flex items-center gap-3 px-3 py-2.5 text-sm hover:bg-muted transition-colors anim-wrench ${collapsed ? 'justify-center' : ''}`}
           title={collapsed ? 'Настройки' : undefined}>
           <span className="text-base shrink-0 w-5 text-center">⚙️</span>
-          {!collapsed && <span className="text-stone-700 truncate">Настройки</span>}
-        </a>
+          {!collapsed && <span className="text-foreground truncate">Настройки</span>}
+        </button>
       </div>
 
       <style>{`
@@ -63,6 +63,7 @@ export default function Sidebar() {
         .anim-spin:hover { animation: aspin 0.4s ease-in-out; }
         .anim-pop:hover { animation: apop 0.3s ease-in-out; }
         .anim-slide:hover { animation: aslide 0.3s ease-in-out; }
+        .anim-wrench:hover { animation: awrench 0.5s ease-in-out; }
         @keyframes apulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.1)} }
         @keyframes abounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-3px)} }
         @keyframes arotate { 0%,100%{transform:rotate(0)} 50%{transform:rotate(8deg)} }
@@ -75,6 +76,7 @@ export default function Sidebar() {
         @keyframes aspin { 0%{transform:rotate(0)} 100%{transform:rotate(360deg)} }
         @keyframes apop { 0%{transform:scale(1)} 50%{transform:scale(1.15)} 100%{transform:scale(1)} }
         @keyframes aslide { 0%,100%{transform:translateX(0)} 50%{transform:translateX(4px)} }
+        @keyframes awrench { 0%,100%{transform:rotate(0)} 25%{transform:rotate(-15deg)} 75%{transform:rotate(15deg)} }
       `}</style>
     </div>
   )
