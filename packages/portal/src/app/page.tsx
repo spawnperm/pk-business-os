@@ -1,6 +1,6 @@
 const buttons = [
   { href: "/social", label: "Лента", anim: "pulse", icon: "📖" },
-  { href: "/chat", label: "Библиотекарь", anim: "glow", icon: "📚" },
+  { href: "/chat", label: "Библиотекарь", anim: "glow", icon: "🧑‍🎓" },
   { href: "/club", label: "Книжная полка", anim: "bounce", icon: "📚" },
 ]
 
