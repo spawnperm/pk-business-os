@@ -3,6 +3,8 @@ import { useState } from 'react'
 
 const items = [
   { href: '/chat', label: 'Чат', anim: 'bounce', icon: '💬' },
+  { href: '/friends', label: 'Друзья', anim: 'pop', icon: '👥' },
+  { href: '/achievements', label: 'Достижения', anim: 'glow', icon: '🏆' },
   { href: '/reviews', icon: '⭐', label: 'Рецензии', anim: 'rotate' },
   { href: '/profile/ffb6524e-e917-4459-bca6-0ff3ccc75764', icon: '👤', label: 'Профиль', anim: 'shake' },
   { href: '/search', icon: '🔍', label: 'Поиск', anim: 'wiggle' },
@@ -10,6 +12,7 @@ const items = [
   { href: '/events', icon: '🎟️', label: 'События', anim: 'flip' },
   { href: '/store', icon: '🛒', label: 'Магазин', anim: 'expand' },
   { href: '/club', icon: '📚', label: 'Книжная полка', anim: 'glow' },
+  { href: '/settings', label: 'Настройки', anim: 'spin', icon: '⚙️' },
   { href: '/admin', icon: '⚙️', label: 'Админка', anim: 'spin' },
   { href: '/help', icon: '❓', label: 'Помощь', anim: 'pop' },
   { href: '/about', icon: '🏛️', label: 'О музее', anim: 'slide' },

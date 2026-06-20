@@ -2,6 +2,7 @@
 
 @theme {
   --color-background: hsl(0 0% 100%);
+  --color-background-alt: hsl(0 0% 96%);
   --color-foreground: hsl(0 0% 3.9%);
   --color-card: hsl(0 0% 100%);
   --color-card-foreground: hsl(0 0% 3.9%);
@@ -20,19 +21,38 @@
   --color-border: hsl(0 0% 89.8%);
   --color-input: hsl(0 0% 89.8%);
   --color-ring: hsl(0 0% 3.9%);
-  --color-chart-1: hsl(12 76% 61%);
-  --color-chart-2: hsl(173 58% 39%);
-  --color-chart-3: hsl(197 37% 24%);
-  --color-chart-4: hsl(43 74% 66%);
-  --color-chart-5: hsl(27 87% 67%);
   --radius: 0.5rem;
   --font-serif: 'Georgia', Cambria, 'Times New Roman', Times, serif;
+}
+
+[data-theme="dark"] {
+  --color-background: hsl(0 0% 3.9%);
+  --color-background-alt: hsl(0 0% 8%);
+  --color-foreground: hsl(0 0% 98%);
+  --color-card: hsl(0 0% 8%);
+  --color-card-foreground: hsl(0 0% 98%);
+  --color-popover: hsl(0 0% 8%);
+  --color-popover-foreground: hsl(0 0% 98%);
+  --color-primary: hsl(0 0% 98%);
+  --color-primary-foreground: hsl(0 0% 9%);
+  --color-secondary: hsl(0 0% 12%);
+  --color-secondary-foreground: hsl(0 0% 98%);
+  --color-muted: hsl(0 0% 12%);
+  --color-muted-foreground: hsl(0 0% 60%);
+  --color-accent: hsl(0 0% 12%);
+  --color-accent-foreground: hsl(0 0% 98%);
+  --color-destructive: hsl(0 62.8% 30.6%);
+  --color-destructive-foreground: hsl(0 0% 98%);
+  --color-border: hsl(0 0% 14.9%);
+  --color-input: hsl(0 0% 14.9%);
+  --color-ring: hsl(0 0% 83.1%);
 }
 
 body {
   font-family: var(--font-serif);
   color: var(--color-foreground);
   background-color: var(--color-background);
+  transition: background-color 0.3s, color 0.3s;
 }
 
 @layer base {

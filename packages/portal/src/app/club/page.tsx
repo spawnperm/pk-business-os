@@ -968,6 +968,11 @@ export default function ClubPage() {
     }).filter(Boolean) as any[]
   }, [search])
 
+  const totalAuthors = AUTHORS.length
+  const totalBooks = AUTHORS.reduce((sum, a) => {
+    return sum + Object.entries(a).filter(([k]) => k !== 'author' && k !== 'fullWorks').reduce((s, [, titles]) => s + (titles as any[]).length, 0)
+  }, 0)
+
   return (
     <div className="relative bg-[#2A1A05]" style={{ minHeight: '100vh' }}>
       <div className="sticky top-0 z-20 pt-6 pb-4 px-4" style={{ background: 'linear-gradient(180deg, rgba(42,26,5,0.97) 0%, rgba(42,26,5,0.8) 70%, transparent 100%)' }}>
@@ -983,6 +988,7 @@ export default function ClubPage() {
         <h1 className="text-3xl font-bold text-center mt-5 text-amber-100 drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)] tracking-wide">
           Книжная полка
         </h1>
+        <p className="text-center text-amber-400/30 text-xs mt-1">{totalAuthors} авторов, {totalBooks} произведений</p>
         {search && (
           <p className="text-center text-amber-300/50 text-xs mt-2">
             Найдено авторов: {filtered.length}
