@@ -17,67 +17,51 @@ const items = [
   { href: '/about', icon: '🏛️', label: 'О музее', anim: 'slide' },
 ]
 
-export default function Sidebar() {
+export default function Sidebar({ mobileOpen = false, onClose = () => {} }: { mobileOpen?: boolean; onClose?: () => void }) {
   const [collapsed, setCollapsed] = useState(true)
 
-  return (
-    <div
-      className={`fixed left-0 top-16 h-[calc(100vh-4rem)] z-40 transition-all duration-300 bg-card border-r border-border overflow-hidden flex flex-col ${collapsed ? 'w-12' : 'w-48'}`}
-      onMouseEnter={() => setCollapsed(false)}
-      onMouseLeave={() => setCollapsed(true)}
-    >
-      {/* Main items */}
+  const sidebarContent = (
+    <>
       <div className="flex-1 py-2 space-y-0.5 overflow-y-auto">
         {items.map((item) => (
-          <a
-            key={item.href}
-            href={item.href}
+          <a key={item.href} href={item.href} onClick={onClose}
             className={`flex items-center gap-3 px-3 py-2.5 text-sm hover:bg-muted transition-colors whitespace-nowrap anim-${item.anim}`}
-            title={collapsed ? item.label : undefined}
-          >
+            title={collapsed && !mobileOpen ? item.label : undefined}>
             <span className="text-base shrink-0 w-5 text-center">{item.icon}</span>
-            {!collapsed && <span className="text-foreground truncate">{item.label}</span>}
+            {(!collapsed || mobileOpen) && <span className="text-foreground truncate">{item.label}</span>}
           </a>
         ))}
       </div>
-
-      {/* Settings at bottom */}
       <div className="border-t border-border shrink-0">
-        <button onClick={() => window.location.href='/settings'}
-          className={`w-full flex items-center gap-3 px-3 py-2.5 text-sm hover:bg-muted transition-colors anim-wrench ${collapsed ? 'justify-center' : ''}`}
-          title={collapsed ? 'Настройки' : undefined}>
+        <a href="/settings" onClick={onClose}
+          className={`flex items-center gap-3 px-3 py-2.5 text-sm hover:bg-muted transition-colors anim-wrench ${collapsed && !mobileOpen ? 'justify-center' : ''}`}
+          title={collapsed && !mobileOpen ? 'Настройки' : undefined}>
           <span className="text-base shrink-0 w-5 text-center">⚙️</span>
-          {!collapsed && <span className="text-foreground truncate">Настройки</span>}
-        </button>
+          {(!collapsed || mobileOpen) && <span className="text-foreground truncate">Настройки</span>}
+        </a>
+      </div>
+    </>
+  )
+
+  return (
+    <>
+      {/* Desktop sidebar */}
+      <div
+        className={`fixed left-0 top-16 h-[calc(100vh-4rem)] z-40 transition-all duration-300 bg-card border-r border-border overflow-hidden hidden md:flex flex-col ${collapsed ? 'w-12' : 'w-48'}`}
+        onMouseEnter={() => setCollapsed(false)}
+        onMouseLeave={() => setCollapsed(true)}>
+        {sidebarContent}
       </div>
 
-      <style>{`
-        .anim-bounce:hover { animation: abounce 0.4s ease-in-out; }
-        .anim-rotate:hover { animation: arotate 0.4s ease-in-out; }
-        .anim-shake:hover { animation: ashake 0.4s ease-in-out; }
-        .anim-wiggle:hover { animation: awiggle 0.4s ease-in-out; }
-        .anim-dangle:hover { animation: adangle 0.4s ease-in-out; }
-        .anim-flip:hover { animation: aflip 0.5s ease-in-out; }
-        .anim-expand:hover { animation: aexpand 0.3s ease-in-out; }
-        .anim-glow:hover { animation: aglow 0.6s ease-in-out infinite; }
-        .anim-spin:hover { animation: aspin 0.4s ease-in-out; }
-        .anim-pop:hover { animation: apop 0.3s ease-in-out; }
-        .anim-slide:hover { animation: aslide 0.3s ease-in-out; }
-        .anim-wrench:hover { animation: awrench 0.5s ease-in-out; }
-        @keyframes apulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.1)} }
-        @keyframes abounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-3px)} }
-        @keyframes arotate { 0%,100%{transform:rotate(0)} 50%{transform:rotate(8deg)} }
-        @keyframes ashake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-2px)} 75%{transform:translateX(2px)} }
-        @keyframes awiggle { 0%,100%{transform:rotate(0)} 25%{transform:rotate(-5deg)} 75%{transform:rotate(5deg)} }
-        @keyframes adangle { 0%,100%{transform:rotate(0)} 50%{transform:rotate(-8deg)} }
-        @keyframes aflip { 0%{transform:rotateY(0)} 50%{transform:rotateY(180deg)} 100%{transform:rotateY(0)} }
-        @keyframes aexpand { 0%,100%{transform:scale(1)} 50%{transform:scale(1.08)} }
-        @keyframes aglow { 0%,100%{box-shadow:0 0 0 rgba(217,119,6,0)} 50%{box-shadow:0 0 10px rgba(217,119,6,0.3)} }
-        @keyframes aspin { 0%{transform:rotate(0)} 100%{transform:rotate(360deg)} }
-        @keyframes apop { 0%{transform:scale(1)} 50%{transform:scale(1.15)} 100%{transform:scale(1)} }
-        @keyframes aslide { 0%,100%{transform:translateX(0)} 50%{transform:translateX(4px)} }
-        @keyframes awrench { 0%,100%{transform:rotate(0)} 25%{transform:rotate(-15deg)} 75%{transform:rotate(15deg)} }
-      `}</style>
-    </div>
+      {/* Mobile drawer overlay */}
+      {mobileOpen && (
+        <div className="fixed inset-0 z-50 md:hidden" onClick={onClose}>
+          <div className="absolute inset-0 bg-black/40" />
+          <div className="absolute left-0 top-0 bottom-0 w-64 bg-card border-r border-border overflow-y-auto pt-16" onClick={e => e.stopPropagation()}>
+            {sidebarContent}
+          </div>
+        </div>
+      )}
+    </>
   )
 }
