@@ -927,6 +927,116 @@ const AUTHORS = [
     author: 'Мацуо Басё', fullWorks: 'https://ru.wikipedia.org/wiki/Басё',
     works: ['По тропинкам Севера', 'Хокку'],
   },
+  // ═══════ МАНГА ═══════
+  {
+    author: 'Осаму Тэдзука', fullWorks: 'https://ru.wikipedia.org/wiki/Тэдзука,_Осаму',
+    works: ['Astro Boy (Могучий Атом)', 'Чёрный Джек', 'Будда', 'Князь Лео', 'Метрополис', 'Феникс', 'Дороро'],
+  },
+  {
+    author: 'Акира Торияма', fullWorks: 'https://ru.wikipedia.org/wiki/Торияма,_Акира',
+    works: ['Dragon Ball', 'Dragon Ball Z', 'Dr. Slump', 'Sand Land', 'Cowa!'],
+  },
+  {
+    author: 'Масаси Кисимото', fullWorks: 'https://ru.wikipedia.org/wiki/Кисимото,_Масаси',
+    works: ['Naruto', 'Naruto Shippuden', 'Boruto', 'Karakuri'],
+  },
+  {
+    author: 'Эйитиро Ода', fullWorks: 'https://ru.wikipedia.org/wiki/Ода,_Эйитиро',
+    works: ['One Piece', 'Romance Dawn', 'Wanted!'],
+  },
+  {
+    author: 'Хаяо Миядзаки', fullWorks: 'https://ru.wikipedia.org/wiki/Миядзаки,_Хаяо',
+    works: ['Унесённые призраками', 'Ходячий замок', 'Мой сосед Тоторо', 'Принцесса Мононоке', 'Небесный замок Лапута', 'Ветер крепчает'],
+  },
+  {
+    author: 'Дзюндзи Ито', fullWorks: 'https://ru.wikipedia.org/wiki/Ито,_Дзюндзи',
+    works: ['Узумаки (Спираль)', 'Томиэ', 'Гио', 'Дрожь', 'Колодец'],
+  },
+  {
+    author: 'Кэнтаро Миура', fullWorks: 'https://ru.wikipedia.org/wiki/Миура,_Кэнтаро',
+    works: ['Berserk', 'King of Wolves', 'Giganto Maxia'],
+  },
+  {
+    author: 'Цугуми Ооба + Такэси Обата', fullWorks: 'https://ru.wikipedia.org/wiki/Ооба,_Цугуми',
+    works: ['Death Note', 'Bakuman', 'Hikaru no Go', 'Platinum End'],
+  },
+  {
+    author: 'Хирохико Араки', fullWorks: 'https://ru.wikipedia.org/wiki/Араки,_Хирохико',
+    works: ['JoJo\'s Bizarre Adventure', 'Steel Ball Run', 'Baoh'],
+  },
+  {
+    author: 'Румико Такахаси', fullWorks: 'https://ru.wikipedia.org/wiki/Такахаси,_Румико',
+    works: ['Inuyasha', 'Ranma ½', 'Maison Ikkoku', 'Urusei Yatsura', 'Mermaid Saga'],
+  },
+  {
+    author: 'Ёсихиро Тогаси', fullWorks: 'https://ru.wikipedia.org/wiki/Тогаси,_Ёсихиро',
+    works: ['Hunter x Hunter', 'Yu Yu Hakusho', 'Level E'],
+  },
+  {
+    author: 'Наоко Такэути', fullWorks: 'https://ru.wikipedia.org/wiki/Такэути,_Наоко',
+    works: ['Sailor Moon', 'Codename: Sailor V', 'PQ Angels'],
+  },
+  {
+    author: 'CLAMP', fullWorks: 'https://ru.wikipedia.org/wiki/CLAMP',
+    works: ['Cardcaptor Sakura', 'xxxHOLiC', 'Tsubasa Reservoir Chronicle', 'Chobits', 'Magic Knight Rayearth'],
+  },
+  {
+    author: 'Хадзимэ Исаяма', fullWorks: 'https://ru.wikipedia.org/wiki/Исаяма,_Хадзимэ',
+    works: ['Атака Титанов (Attack on Titan)'],
+  },
+  {
+    author: 'Гэгэ Акутами', fullWorks: 'https://ru.wikipedia.org/wiki/Акутами,_Гэгэ',
+    works: ['Магическая битва (Jujutsu Kaisen)', 'Магическая битва 0'],
+  },
+  {
+    author: 'Кэн Вакаи', fullWorks: 'https://ru.wikipedia.org/wiki/Вакаи,_Кэн',
+    works: ['Shaman King'],
+  },
+  {
+    author: 'Цукаса Ходзё', fullWorks: 'https://ru.wikipedia.org/wiki/Ходзё,_Цукаса',
+    works: ['City Hunter', 'Cat\'s Eye', 'Angel Heart'],
+  },
+  {
+    author: 'Тихару Сакура', fullWorks: 'https://ru.wikipedia.org/wiki/Сакура,_Тихару',
+    works: ['Cardcaptor Sakura'],
+  },
+  // ═══════ ДОПОЛНИТЕЛЬНАЯ ЯПОНСКАЯ ЛИТЕРАТУРА ═══════
+  {
+    author: 'Рюноскэ Акутагава', fullWorks: 'https://ru.wikipedia.org/wiki/Акутагава,_Рюноскэ',
+    works: ['В чаще', 'Ворота Расёмон', 'Ад одиночества', 'Жизнь идиота', 'Нос'],
+  },
+  {
+    author: 'Ясунари Кавабата', fullWorks: 'https://ru.wikipedia.org/wiki/Кавабата,_Ясунари',
+    works: ['Стон горы', 'Тысячекрылый журавль', 'Снежная страна', 'Старая столица'],
+  },
+  {
+    author: 'Кобо Абэ', fullWorks: 'https://ru.wikipedia.org/wiki/Абэ,_Кобо',
+    works: ['Женщина в песках', 'Чужое лицо', 'Сожжённая карта', 'Человек-ящик'],
+  },
+  {
+    author: 'Осаму Дадзай', fullWorks: 'https://ru.wikipedia.org/wiki/Дадзай,_Осаму',
+    works: ['Исповедь неполноценного человека', 'Заходящее солнце'],
+  },
+  {
+    author: 'Кэндзабуро Оэ', fullWorks: 'https://ru.wikipedia.org/wiki/Оэ,_Кэндзабуро',
+    works: ['Личный опыт', 'Футбол 1860 года'],
+  },
+  {
+    author: 'Юкио Мисима', fullWorks: 'https://ru.wikipedia.org/wiki/Мисима,_Юкио',
+    works: ['Золотой храм', 'Исповедь маски', 'Море изобилия', 'Патриотизм'],
+  },
+  {
+    author: 'Харуки Мураками', fullWorks: 'https://ru.wikipedia.org/wiki/Мураками,_Харуки',
+    works: ['Норвежский лес', 'Охота на овец', 'Кафка на пляже', 'Хроники Заводной Птицы', '1Q84', 'Убийство командора'],
+  },
+  {
+    author: 'Рю Мураками', fullWorks: 'https://ru.wikipedia.org/wiki/Мураками,_Рю',
+    works: ['Монологи о наслаждении', 'Дети из камеры хранения'],
+  },
+  {
+    author: 'Банана Ёсимото', fullWorks: 'https://ru.wikipedia.org/wiki/Ёсимото,_Банана',
+    works: ['Кухня', 'Цугуми', 'N.P.', 'Амрита'],
+  },
 ]
 
 const CAT_NAMES: Record<string, string> = {
@@ -939,7 +1049,7 @@ const CAT_NAMES: Record<string, string> = {
   major: 'Крупные произведения', films: 'Фильмы', tales: 'Сказы',
   standalone: 'Отдельные произведения',
   novel: 'Роман', memoir: 'Мемуары',
-  manga: 'Манга', bios: 'Биографии', history: 'История',
+  works: 'Произведения', manga: 'Манга', bios: 'Биографии', history: 'История',
 }
 
 const SHELF_STYLE = {
