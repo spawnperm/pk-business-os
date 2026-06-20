@@ -1,7 +1,7 @@
 const buttons = [
   { href: "/social", icon: "📖", label: "Лента", anim: "pulse" },
-  { href: "/club", icon: "📚", label: "Книжная полка", anim: "glow" },
-  { href: "/chat", label: "Библиотекарь", anim: "bounce", icon: <svg className="w-10 h-10 mb-3 text-stone-500 inline-block" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/><path d="M9 10h6"/><path d="M9 14h4"/><path d="M9 6h6"/></svg> },
+  { href: "/chat", label: "Библиотекарь", anim: "glow", svg: "M4 19.5A2.5 2.5 0 016.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2zM9 10h6M9 14h4M9 6h6" },
+  { href: "/club", icon: "📚", label: "Книжная полка", anim: "bounce" },
 ]
 
 export default function HomePage() {
@@ -17,7 +17,13 @@ export default function HomePage() {
         {buttons.map((s) => (
           <a key={s.href} href={s.href}>
             <div className={`rounded-xl border bg-card text-card-foreground shadow-sm h-full transition-all duration-300 hover:border-amber-500 hover:shadow-lg hover:-translate-y-1 p-6 anim-${s.anim}`}>
-              <div className="text-3xl mb-3">{s.icon}</div>
+              {s.svg ? (
+                <svg className="w-10 h-10 mb-3 text-stone-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                  {s.svg.split('M').map((d, i) => d ? <path key={i} d={'M' + d} /> : null)}
+                </svg>
+              ) : (
+                <div className="text-3xl mb-3">{s.icon}</div>
+              )}
               <h3 className="font-semibold text-lg mb-1">{s.label}</h3>
             </div>
           </a>

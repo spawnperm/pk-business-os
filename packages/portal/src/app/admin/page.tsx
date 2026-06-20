@@ -455,7 +455,7 @@ export default function CommunityAdminPage() {
     { id: "inbox", title: "Инбокс агента", icon: Inbox, isAi: true },
     { id: "plugins", title: "Плагины", icon: Shield },
     { id: "news", title: "Новости", icon: Newspaper },
-    { id: "messenger", title: "Мессенджер", icon: MessageSquare, isAi: true },
+    { id: "messenger", title: "Чат", icon: MessageSquare, isAi: true },
     { id: "calendar", title: "Мероприятия", icon: CalendarIcon },
     { id: "announcements", title: "Объявления", icon: Megaphone },
     { id: "vacancies", title: "Вакансии", icon: Briefcase },

@@ -2,7 +2,7 @@
 import { useState } from 'react'
 
 const items = [
-  { href: '/chat', label: 'Библиотекарь', anim: 'bounce', svg: 'M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z' },
+  { href: '/chat', label: 'Чат', anim: 'bounce', svg: 'M20 2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h2v5l5-5h9c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-9 7H7V7h4v2zm5 0h-2V7h2v2zm-5 4H7v-2h4v2zm5 0h-2v-2h2v2z' },
   { href: '/reviews', icon: '⭐', label: 'Рецензии', anim: 'rotate' },
   { href: '/profile/ffb6524e-e917-4459-bca6-0ff3ccc75764', icon: '👤', label: 'Профиль', anim: 'shake' },
   { href: '/search', icon: '🔍', label: 'Поиск', anim: 'wiggle' },
