@@ -32,13 +32,7 @@ export default function Sidebar() {
             className={`flex items-center gap-3 px-3 py-2.5 text-sm hover:bg-amber-50 transition-colors whitespace-nowrap anim-${item.anim}`}
             title={collapsed ? item.label : undefined}
           >
-            <span className="text-base shrink-0 w-5 text-center">
-              {item.svg ? (
-                <svg className="w-5 h-5 inline-block text-stone-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                  <path d={item.svg} />
-                </svg>
-              ) : item.icon}
-            </span>
+            <span className="text-base shrink-0 w-5 text-center">{item.icon}</span>
             {!collapsed && <span className="text-stone-700 truncate">{item.label}</span>}
           </a>
         ))}
