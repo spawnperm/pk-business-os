@@ -1,7 +1,7 @@
 const buttons = [
   { href: "/social", icon: "📖", label: "Лента", anim: "pulse" },
   { href: "/club", icon: "📚", label: "Книжная полка", anim: "glow" },
-  { href: "/chat", icon: "💬", label: "Чат", anim: "bounce" },
+  { href: "/chat", icon: "💬", label: "Библиотекарь", anim: "bounce" },
 ]
 
 export default function HomePage() {
