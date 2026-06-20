@@ -35,6 +35,10 @@ export default function ChatPage() {
   const [room, setRoom] = useState('general')
   const [chatMessages, setChatMessages] = useState<any[]>([])
   const [chatInput, setChatInput] = useState('')
+  const [showStickers, setShowStickers] = useState(false)
+  const fileRef = useRef<HTMLInputElement>(null)
+
+  const STICKERS = ['👍','❤️','😂','😭','😍','🔥','🎉','🙏','💀','🗿','👀','🫡','🤝','💪','👋','🎊']
 
   useEffect(() => {
     if (!joined || mode !== 'people') return
@@ -48,59 +52,86 @@ export default function ChatPage() {
   const sendChat = async () => {
     if (!chatInput.trim()) return
     const r = await fetch('/api/social/chat/send', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ senderId: username, senderName: username, content: chatInput, room }),
     })
     if (r.ok) setChatInput('')
   }
 
-  const findAnswer = (q: string): string => {
-    const query = q.toLowerCase().trim()
-
-    // Direct book match
-    for (const [key, data] of Object.entries(BOOKS)) {
-      if (query.includes(key)) {
-        return `«${key.charAt(0).toUpperCase() + key.slice(1)}» — ${data.author}, ${data.year}.\n\n${data.desc}`
-      }
+  const handleFileSend = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    if (!file) return
+    const reader = new FileReader()
+    reader.onload = async () => {
+      const dataUrl = reader.result as string
+      const msg = file.type.startsWith('image/') 
+        ? '📷 [img:' + dataUrl + ']'
+        : file.type.startsWith('video/')
+          ? '🎬 [video:' + dataUrl + ']'
+          : '📎 [file:' + file.name + ']'
+      await fetch('/api/social/chat/send', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ senderId: username, senderName: username, content: msg, room }),
+      })
     }
+    reader.readAsDataURL(file)
+    e.target.value = ''
+  }
 
-    // Author query
-    const authors = ['пушкин', 'толстой', 'достоевский', 'чехов', 'гоголь', 'лермонтов', 'булгаков', 'тургенев', 'пелевин']
+  const findAnswer = (q: string): string | null => {
+    const query = q.toLowerCase().trim()
+    for (const [key, data] of Object.entries(BOOKS)) {
+      if (query.includes(key)) return `«${key.charAt(0).toUpperCase() + key.slice(1)}» — ${data.author}, ${data.year}.\n\n${data.desc}`
+    }
+    const authors = ['пушкин', 'толстой', 'достоевский', 'чехов', 'гоголь', 'лермонтов', 'булгаков', 'тургенев', 'пелевин', 'солженицын']
     for (const author of authors) {
       if (query.includes(author)) {
         const books = Object.entries(BOOKS).filter(([, d]) => d.author.toLowerCase().includes(author))
-        const names = books.map(([name]) => '• ' + name.charAt(0).toUpperCase() + name.slice(1)).join('\n')
-        return `Произведения ${books[0][1].author}:\n\n${names}\n\nСпросите подробнее о любом из них.`
+        if (books.length > 0) return `Произведения ${books[0][1].author}:\n${books.map(([n]) => '• ' + n.charAt(0).toUpperCase() + n.slice(1)).join('\n')}\n\nСпросите подробнее о любом из них.`
       }
     }
-
-    // Category queries
-    if (query.includes('роман') || query.includes('совет')) {
-      return 'Могу порекомендовать романы:\n• «Война и мир» — Толстой\n• «Преступление и наказание» — Достоевский\n• «Мастер и Маргарита» — Булгаков\n• «Чапаев и Пустота» — Пелевин\n\nО каком хотите узнать подробнее?'
-    }
-    if (query.includes('поэм') || query.includes('стих')) {
-      return 'Поэмы и стихи:\n• «Евгений Онегин» — Пушкин\n• «Медный всадник» — Пушкин\n• «Мцыри» — Лермонтов\n• «Кому на Руси жить хорошо» — Некрасов'
-    }
-    if (query.includes('сказк')) {
-      return 'Сказки Пушкина:\n• «Сказка о царе Салтане»\n• «Сказка о рыбаке и рыбке»\n• «Сказка о мёртвой царевне»\n• «Сказка о золотом петушке»'
-    }
-
-    return 'Я знаю много книг! Спросите меня о конкретном произведении (например, «Евгений Онегин») или авторе (например, «Толстой»).'
+    return null
   }
 
-  const send = () => {
+  const webSearch = async (query: string): Promise<string> => {
+    try {
+      const res = await fetch('https://api.duckduckgo.com/?q=' + encodeURIComponent(query + ' книга') + '&format=json&no_html=1&skip_disambig=1')
+      const data = await res.json()
+      if (data.AbstractText) return data.AbstractText + (data.AbstractURL ? '\n\nИсточник: ' + data.AbstractURL : '')
+      if (data.RelatedTopics?.length > 0) {
+        const topic = data.RelatedTopics[0]
+        const text = typeof topic === 'object' ? topic.Text || topic.FirstURL || '' : topic
+        return text.substring(0, 500)
+      }
+      return ''
+    } catch { return '' }
+  }
+
+  const send = async () => {
     if (!input.trim() || loading) return
     const userText = input.trim()
     setInput('')
     setMessages(prev => [...prev, { role: 'user', text: userText }])
     setLoading(true)
 
-    setTimeout(() => {
-      const answer = findAnswer(userText)
-      setMessages(prev => [...prev, { role: 'ai', text: answer }])
-      setLoading(false)
-    }, 800)
+    // Try local knowledge first
+    const localAnswer = findAnswer(userText)
+    if (localAnswer) {
+      setTimeout(() => {
+        setMessages(prev => [...prev, { role: 'ai', text: localAnswer + '\n\n_(из локальной базы знаний)_' }])
+        setLoading(false)
+      }, 500)
+      return
+    }
+
+    // Search the web
+    const searchResult = await webSearch(userText)
+    if (searchResult) {
+      setMessages(prev => [...prev, { role: 'ai', text: '🔍 Нашёл в интернете:\n\n' + searchResult }])
+    } else {
+      setMessages(prev => [...prev, { role: 'ai', text: 'Я Библиотекарь — ваш ИИ-помощник. Я могу найти информацию о книгах, авторах и литературе в интернете. Попробуйте спросить о конкретной книге или писателе.' }])
+    }
+    setLoading(false)
   }
 
   return (
@@ -185,21 +216,52 @@ export default function ChatPage() {
               <div className="text-center py-12 text-stone-400 text-sm">Пока нет сообщений</div>
             ) : chatMessages.map((m: any, i: number) => (
               <div key={i} className={`flex ${m.attributes.senderName===username?'justify-end':'justify-start'}`}>
-                <div className={`max-w-[75%] p-3 rounded-lg text-sm ${m.attributes.senderName===username?'bg-amber-800 text-white rounded-br-sm':'bg-stone-100 text-stone-800 rounded-bl-sm'}`}>
-                  {m.attributes.senderName!==username && <p className="text-xs text-amber-700 font-medium mb-1">{m.attributes.senderName}</p>}
-                  <p>{m.attributes.content}</p>
+                <div className={`max-w-[75%] rounded-lg text-sm ${m.attributes.senderName===username?'bg-amber-800 text-white rounded-br-sm':'bg-stone-100 text-stone-800 rounded-bl-sm'}`}>
+                  {m.attributes.senderName!==username && <p className="text-xs text-amber-700 font-medium px-3 pt-2">{m.attributes.senderName}</p>}
+                  <div className="p-3">
+                    {(() => {
+                      const text = m.attributes.content || ''
+                      const imgMatch = text.match(/\[img:([^\]]+)\]/)
+                      const vidMatch = text.match(/\[video:([^\]]+)\]/)
+                      if (imgMatch) {
+                        return <img src={imgMatch[1]} alt="" className="w-full rounded-lg max-h-60 object-cover" />
+                      }
+                      if (vidMatch) {
+                        return <video src={vidMatch[1]} controls className="w-full rounded-lg max-h-60" />
+                      }
+                      return <p>{text}</p>
+                    })()}
+                  </div>
                 </div>
               </div>
             ))}
             <div ref={bottomRef} />
           </div>
-          <div className="p-4 border-t border-stone-200 flex gap-2 shrink-0">
-            <input value={chatInput} onChange={e => setChatInput(e.target.value)}
-              onKeyDown={e => e.key === 'Enter' && sendChat()}
-              placeholder="Напишите сообщение..."
-              className="flex-1 p-3 border border-stone-200 rounded-lg text-sm outline-none focus:ring-2 focus:ring-amber-500/20"/>
-            <button onClick={sendChat} disabled={!chatInput.trim()}
-              className="px-6 py-3 bg-amber-800 text-white rounded-lg text-sm font-medium hover:bg-amber-900 transition disabled:opacity-50">➤</button>
+          {showStickers && (
+            <div className="px-4 py-2 border-t border-stone-200 flex flex-wrap gap-1.5">
+              {STICKERS.map((s, i) => (
+                <button key={i} onClick={async () => {
+                  await fetch('/api/social/chat/send', {
+                    method: 'POST', headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ senderId: username, senderName: username, content: s, room }),
+                  })
+                  setShowStickers(false)
+                }} className="text-xl hover:bg-stone-100 p-1.5 rounded transition">{s}</button>
+              ))}
+            </div>
+          )}
+          <div className="p-4 border-t border-stone-200 flex gap-2 shrink-0 flex-wrap">
+            <button onClick={() => fileRef.current?.click()} className="px-3 py-3 bg-stone-100 rounded-lg text-sm hover:bg-stone-200 transition text-lg">📎</button>
+            <button onClick={() => setShowStickers(!showStickers)} className={`px-3 py-3 rounded-lg text-sm transition text-lg ${showStickers ? 'bg-amber-200' : 'bg-stone-100 hover:bg-stone-200'}`}>😊</button>
+            <input ref={fileRef} type="file" accept="image/*,video/*" className="hidden" onChange={handleFileSend} />
+            <div className="flex-1 flex gap-2 min-w-0">
+              <input value={chatInput} onChange={e => setChatInput(e.target.value)}
+                onKeyDown={e => e.key === 'Enter' && sendChat()}
+                placeholder="Напишите сообщение..."
+                className="flex-1 p-3 border border-stone-200 rounded-lg text-sm outline-none focus:ring-2 focus:ring-amber-500/20 min-w-0"/>
+              <button onClick={sendChat} disabled={!chatInput.trim()}
+                className="px-6 py-3 bg-amber-800 text-white rounded-lg text-sm font-medium hover:bg-amber-900 transition disabled:opacity-50">➤</button>
+            </div>
           </div>
         </>}
       </div>
