@@ -12,8 +12,7 @@ const items = [
   { href: '/events', icon: '🎟️', label: 'События', anim: 'flip' },
   { href: '/store', icon: '🛒', label: 'Магазин', anim: 'expand' },
   { href: '/club', icon: '📚', label: 'Книжная полка', anim: 'glow' },
-  { href: '/settings', label: 'Настройки', anim: 'spin', icon: '⚙️' },
-  { href: '/admin', icon: '⚙️', label: 'Админка', anim: 'spin' },
+  { href: '/admin', icon: '🖥️', label: 'Админка', anim: 'spin' },
   { href: '/help', icon: '❓', label: 'Помощь', anim: 'pop' },
   { href: '/about', icon: '🏛️', label: 'О музее', anim: 'slide' },
 ]
@@ -23,11 +22,12 @@ export default function Sidebar() {
 
   return (
     <div
-      className={`fixed left-0 top-16 h-[calc(100vh-4rem)] z-40 transition-all duration-300 bg-white border-r border-stone-200 overflow-hidden ${collapsed ? 'w-12' : 'w-48'}`}
+      className={`fixed left-0 top-16 h-[calc(100vh-4rem)] z-40 transition-all duration-300 bg-white border-r border-stone-200 overflow-hidden flex flex-col ${collapsed ? 'w-12' : 'w-48'}`}
       onMouseEnter={() => setCollapsed(false)}
       onMouseLeave={() => setCollapsed(true)}
     >
-      <div className="py-2 space-y-0.5">
+      {/* Main items */}
+      <div className="flex-1 py-2 space-y-0.5 overflow-y-auto">
         {items.map((item) => (
           <a
             key={item.href}
@@ -40,8 +40,18 @@ export default function Sidebar() {
           </a>
         ))}
       </div>
+
+      {/* Settings at bottom */}
+      <div className="border-t border-stone-200 shrink-0">
+        <a href="/settings"
+          className={`flex items-center gap-3 px-3 py-2.5 text-sm hover:bg-amber-50 transition-colors anim-spin ${collapsed ? 'justify-center' : ''}`}
+          title={collapsed ? 'Настройки' : undefined}>
+          <span className="text-base shrink-0 w-5 text-center">⚙️</span>
+          {!collapsed && <span className="text-stone-700 truncate">Настройки</span>}
+        </a>
+      </div>
+
       <style>{`
-        .anim-pulse:hover { animation: apulse 0.4s ease-in-out; }
         .anim-bounce:hover { animation: abounce 0.4s ease-in-out; }
         .anim-rotate:hover { animation: arotate 0.4s ease-in-out; }
         .anim-shake:hover { animation: ashake 0.4s ease-in-out; }
