@@ -1,0 +1,97 @@
+import type { ILLMProvider, ChatCompletionOptions } from '../provider.interface';
+
+interface OllamaConfig {
+  baseUrl?: string;
+}
+
+export class OllamaProvider implements ILLMProvider {
+  readonly name = 'ollama';
+  private baseUrl: string;
+
+  constructor(config?: OllamaConfig) {
+    this.baseUrl = config?.baseUrl ?? 'http://localhost:11434';
+  }
+
+  async complete(opts: ChatCompletionOptions): Promise<string> {
+    const response = await fetch(`${this.baseUrl}/api/chat`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: opts.model,
+        messages: opts.messages,
+        temperature: opts.temperature,
+        stream: false,
+      }),
+      signal: opts.signal,
+    });
+
+    if (!response.ok) {
+      const body = await response.text();
+      throw new Error(`Ollama API error ${response.status}: ${body}`);
+    }
+
+    const data = await response.json();
+    return data.message?.content ?? '';
+  }
+
+  async stream(
+    opts: ChatCompletionOptions,
+    onChunk: (chunk: string) => void,
+  ): Promise<string> {
+    const response = await fetch(`${this.baseUrl}/api/chat`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: opts.model,
+        messages: opts.messages,
+        temperature: opts.temperature,
+        stream: true,
+      }),
+      signal: opts.signal,
+    });
+
+    if (!response.ok) {
+      const body = await response.text();
+      throw new Error(`Ollama API error ${response.status}: ${body}`);
+    }
+
+    return this.parseNDJSONStream(response, onChunk);
+  }
+
+  private async parseNDJSONStream(
+    response: Response,
+    onChunk: (chunk: string) => void,
+  ): Promise<string> {
+    const reader = response.body!.getReader();
+    const decoder = new TextDecoder();
+    let buffer = '';
+    let fullContent = '';
+
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+
+      buffer += decoder.decode(value, { stream: true });
+      const lines = buffer.split('\n');
+      buffer = lines.pop() ?? '';
+
+      for (const line of lines) {
+        const trimmed = line.trim();
+        if (!trimmed) continue;
+
+        try {
+          const parsed = JSON.parse(trimmed);
+          const content = parsed.message?.content;
+          if (content) {
+            fullContent += content;
+            onChunk(content);
+          }
+        } catch {
+          // skip malformed JSON lines
+        }
+      }
+    }
+
+    return fullContent;
+  }
+}
