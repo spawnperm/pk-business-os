@@ -16,3 +16,6 @@ GRANT ALL ON SCHEMA lit_house_data TO pk;
 -- gitea — Gitea Git service database
 CREATE DATABASE gitea;
 GRANT ALL PRIVILEGES ON DATABASE gitea TO pk;
+
+-- pgvector extension for AI embeddings
+CREATE EXTENSION IF NOT EXISTS vector;
