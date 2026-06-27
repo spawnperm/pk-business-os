@@ -1,5 +1,7 @@
 "use client"
-import { useState } from "react"
+import { useState, useEffect } from "react"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Button } from "@/components/ui/button"
 
 export default function WikiPage() {
   const [pages, setPages] = useState<string[]>([])
@@ -10,6 +12,8 @@ export default function WikiPage() {
     const res = await fetch("/api/ai/wiki/pages", { headers: { "X-Tenant": "lit_house" } })
     if (res.ok) setPages(await res.json())
   }
+
+  useEffect(() => { loadPages() }, [])
 
   const handleIngest = async () => {
     await fetch("/api/ai/wiki/ingest", {
@@ -24,30 +28,50 @@ export default function WikiPage() {
 
   return (
     <div className="container mx-auto px-4 py-8 max-w-4xl">
-      <h1 className="text-2xl font-bold mb-6">Wiki</h1>
+      <h1 className="text-2xl font-bold text-foreground mb-6">Wiki</h1>
 
-      <div className="bg-white rounded-xl shadow-sm border border-stone-200 p-6 mb-6">
-        <h2 className="font-bold text-lg mb-4">Add Source</h2>
-        <div className="space-y-3">
-          <input className="w-full p-3 border border-stone-200 rounded-lg text-sm" value={source} onChange={e => setSource(e.target.value)} placeholder="Source name (e.g. article.txt)" />
-          <textarea className="w-full p-3 border border-stone-200 rounded-lg text-sm min-h-[120px]" value={sourceContent} onChange={e => setSourceContent(e.target.value)} placeholder="Paste source content here..." />
-          <button onClick={handleIngest} className="px-6 py-3 bg-amber-800 text-white rounded-lg text-sm font-medium hover:bg-amber-900 transition">Ingest</button>
-        </div>
-      </div>
+      <Card className="mb-6">
+        <CardHeader>
+          <CardTitle>Add Source</CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-3">
+          <input
+            className="w-full p-3 border border-input rounded-lg text-sm bg-background text-foreground outline-none focus:ring-2 focus:ring-amber-accent/20"
+            value={source}
+            onChange={e => setSource(e.target.value)}
+            placeholder="Source name (e.g. article.txt)"
+          />
+          <textarea
+            className="w-full p-3 border border-input rounded-lg text-sm bg-background text-foreground outline-none focus:ring-2 focus:ring-amber-accent/20 min-h-[120px]"
+            value={sourceContent}
+            onChange={e => setSourceContent(e.target.value)}
+            placeholder="Paste source content here..."
+          />
+          <Button onClick={handleIngest}>Ingest</Button>
+        </CardContent>
+      </Card>
 
-      <div className="bg-white rounded-xl shadow-sm border border-stone-200 p-6">
-        <div className="flex items-center justify-between mb-4">
-          <h2 className="font-bold text-lg">Wiki Pages</h2>
-          <button onClick={loadPages} className="px-4 py-2 bg-stone-100 text-stone-700 rounded-lg text-sm font-medium hover:bg-stone-200 transition">Refresh</button>
-        </div>
-        {pages.length === 0 ? (
-          <p className="text-stone-400 text-sm">No wiki pages yet. Add a source above.</p>
-        ) : (
-          <ul className="space-y-2">
-            {pages.map(p => <li key={p} className="text-sm text-amber-800 hover:text-amber-900 cursor-pointer">{p}</li>)}
-          </ul>
-        )}
-      </div>
+      <Card>
+        <CardHeader>
+          <div className="flex items-center justify-between">
+            <CardTitle>Wiki Pages</CardTitle>
+            <Button variant="secondary" onClick={loadPages}>Refresh</Button>
+          </div>
+        </CardHeader>
+        <CardContent>
+          {pages.length === 0 ? (
+            <p className="text-muted-foreground text-sm">No wiki pages yet. Add a source above.</p>
+          ) : (
+            <ul className="space-y-2">
+              {pages.map(p => (
+                <li key={p} className="text-sm text-amber-accent hover:text-amber-accent-hover cursor-pointer">
+                  {p}
+                </li>
+              ))}
+            </ul>
+          )}
+        </CardContent>
+      </Card>
     </div>
   )
 }

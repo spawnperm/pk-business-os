@@ -155,20 +155,20 @@ export default function ChatPage() {
 
   return (
     <div className="container mx-auto px-4 py-8 max-w-3xl">
-      <div className="bg-white rounded-xl shadow-sm border border-stone-200 flex flex-col" style={{ height: 'calc(100vh - 12rem)' }}>
+      <div className="bg-card rounded-xl shadow-sm border border-border flex flex-col" style={{ height: 'calc(100vh - 12rem)' }}>
         {/* Header */}
-        <div className="p-4 border-b border-stone-200 flex items-center justify-between shrink-0">
+        <div className="p-4 border-b border-border flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3">
-            <svg className="w-8 h-8 text-amber-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+            <svg className="w-8 h-8 text-amber-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
             <div>
-              <h2 className="font-bold text-stone-800">{mode === 'ai' ? 'Библиотекарь' : 'Чат'}</h2>
-              <p className="text-xs text-stone-400">{mode === 'ai' ? 'ИИ-помощник по книгам' : 'Общение с читателями'}</p>
+              <h2 className="font-bold text-foreground">{mode === 'pk' ? 'PK AI' : mode === 'ai' ? 'Библиотекарь' : 'Чат'}</h2>
+              <p className="text-xs text-muted-foreground">{mode === 'pk' ? 'Мульти-провайдер AI' : mode === 'ai' ? 'ИИ-помощник по книгам' : 'Общение с читателями'}</p>
             </div>
           </div>
-          <div className="flex gap-1 bg-stone-100 rounded-lg p-0.5">
-            <button onClick={() => setMode('pk')} className={`px-3 py-1.5 rounded-md text-xs font-medium transition ${mode === 'pk' ? 'bg-white text-amber-800 shadow-sm' : 'text-stone-500 hover:text-stone-700'}`}>PK AI</button>
-            <button onClick={() => setMode('ai')} className={`px-3 py-1.5 rounded-md text-xs font-medium transition ${mode === 'ai' ? 'bg-white text-amber-800 shadow-sm' : 'text-stone-500 hover:text-stone-700'}`}>Библиотекарь</button>
-            <button onClick={() => setMode('people')} className={`px-3 py-1.5 rounded-md text-xs font-medium transition ${mode === 'people' ? 'bg-white text-amber-800 shadow-sm' : 'text-stone-500 hover:text-stone-700'}`}>Чат</button>
+          <div className="flex gap-1 bg-muted rounded-lg p-0.5">
+            <button onClick={() => setMode('pk')} className={`px-3 py-1.5 rounded-md text-xs font-medium transition ${mode === 'pk' ? 'bg-card text-amber-accent shadow-sm' : 'text-muted-foreground hover:text-foreground'}`}>PK AI</button>
+            <button onClick={() => setMode('ai')} className={`px-3 py-1.5 rounded-md text-xs font-medium transition ${mode === 'ai' ? 'bg-card text-amber-accent shadow-sm' : 'text-muted-foreground hover:text-foreground'}`}>Библиотекарь</button>
+            <button onClick={() => setMode('people')} className={`px-3 py-1.5 rounded-md text-xs font-medium transition ${mode === 'people' ? 'bg-card text-amber-accent shadow-sm' : 'text-muted-foreground hover:text-foreground'}`}>Чат</button>
           </div>
         </div>
 
@@ -178,33 +178,33 @@ export default function ChatPage() {
             {messages.map((m, i) => (
               <div key={i} className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}>
                 {m.role === 'ai' && (
-                  <div className="w-8 h-8 rounded-full bg-amber-100 flex items-center justify-center mr-2 shrink-0 mt-1">
-                    <svg className="w-4 h-4 text-amber-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                  <div className="w-8 h-8 rounded-full bg-amber-subtle flex items-center justify-center mr-2 shrink-0 mt-1">
+                    <svg className="w-4 h-4 text-amber-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
                   </div>
                 )}
-                <div className={`max-w-[75%] rounded-lg p-3 text-sm ${m.role === 'user' ? 'bg-amber-800 text-white' : 'bg-stone-100 text-stone-800'}`}>
+                <div className={`max-w-[75%] rounded-lg p-3 text-sm ${m.role === 'user' ? 'bg-amber-accent text-primary-foreground' : 'bg-muted text-foreground'}`}>
                   {m.text.split('\n').map((line, li) => <p key={li} className={li > 0 ? 'mt-1' : ''}>{line}</p>)}
                 </div>
               </div>
             ))}
             {loading && (
-              <div className="flex items-center gap-2 text-stone-400 text-sm ml-10">
-                <div className="w-2 h-2 rounded-full bg-amber-500 animate-bounce"></div>
-                <div className="w-2 h-2 rounded-full bg-amber-500 animate-bounce" style={{animationDelay:'0.2s'}}></div>
-                <div className="w-2 h-2 rounded-full bg-amber-500 animate-bounce" style={{animationDelay:'0.4s'}}></div>
+              <div className="flex items-center gap-2 text-muted-foreground text-sm ml-10">
+                <div className="w-2 h-2 rounded-full bg-amber-accent animate-bounce"></div>
+                <div className="w-2 h-2 rounded-full bg-amber-accent animate-bounce" style={{animationDelay:'0.2s'}}></div>
+                <div className="w-2 h-2 rounded-full bg-amber-accent animate-bounce" style={{animationDelay:'0.4s'}}></div>
               </div>
             )}
             <div ref={bottomRef} />
           </div>
           {/* Input AI */}
-          <div className="p-4 border-t border-stone-200 flex gap-2 shrink-0">
+          <div className="p-4 border-t border-border flex gap-2 shrink-0">
             <input value={input} onChange={e => setInput(e.target.value)}
               onKeyDown={e => e.key === 'Enter' && send()}
               placeholder="Спросите о книге или авторе..."
               disabled={loading}
-              className="flex-1 p-3 border border-stone-200 rounded-lg text-sm outline-none focus:ring-2 focus:ring-amber-500/20 disabled:opacity-50"/>
+              className="flex-1 p-3 border border-input rounded-lg text-sm bg-background text-foreground outline-none focus:ring-2 focus:ring-amber-accent/20 disabled:opacity-50"/>
             <button onClick={send} disabled={!input.trim() || loading}
-              className="px-6 py-3 bg-amber-800 text-white rounded-lg text-sm font-medium hover:bg-amber-900 transition disabled:opacity-50">Спросить</button>
+              className="px-6 py-3 bg-amber-accent text-primary-foreground rounded-lg text-sm font-medium hover:bg-amber-accent-hover transition disabled:opacity-50">Спросить</button>
           </div>
         </>}
 
@@ -213,11 +213,11 @@ export default function ChatPage() {
           <div className="flex-1 flex items-center justify-center p-8">
             <div className="text-center max-w-sm">
               <h3 className="font-bold text-lg mb-2">Чат читателей</h3>
-              <p className="text-sm text-stone-500 mb-4">Введите имя, чтобы присоединиться к общению</p>
+              <p className="text-sm text-muted-foreground mb-4">Введите имя, чтобы присоединиться к общению</p>
               <input value={username} onChange={e => setUsername(e.target.value)} placeholder="Ваше имя"
-                className="w-full p-3 border border-stone-200 rounded-lg mb-3 text-sm outline-none focus:ring-2 focus:ring-amber-500/20"/>
+                className="w-full p-3 border border-input rounded-lg mb-3 text-sm bg-background text-foreground outline-none focus:ring-2 focus:ring-amber-accent/20"/>
               <button onClick={() => { if(username.trim()) setJoined(true) }} disabled={!username.trim()}
-                className="w-full py-3 bg-amber-800 text-white rounded-lg text-sm font-medium hover:bg-amber-900 transition disabled:opacity-50">Войти</button>
+                className="w-full py-3 bg-amber-accent text-primary-foreground rounded-lg text-sm font-medium hover:bg-amber-accent-hover transition disabled:opacity-50">Войти</button>
             </div>
           </div>
         )}
@@ -227,17 +227,17 @@ export default function ChatPage() {
             <div className="flex gap-2 mb-3">
               {['general','books','events','writing'].map(r => (
                 <button key={r} onClick={() => setRoom(r)}
-                  className={`text-xs px-3 py-1.5 rounded-full ${room===r?'bg-amber-800 text-white':'bg-stone-100 text-stone-600 hover:bg-stone-200'}`}>
+                  className={`text-xs px-3 py-1.5 rounded-full ${room===r?'bg-amber-accent text-primary-foreground':'bg-muted text-muted-foreground hover:bg-secondary'}`}>
                   {r==='general'?'Общий':r==='books'?'Книги':r==='events'?'События':'Творчество'}
                 </button>
               ))}
             </div>
             {chatMessages.length === 0 ? (
-              <div className="text-center py-12 text-stone-400 text-sm">Пока нет сообщений</div>
+              <div className="text-center py-12 text-muted-foreground text-sm">Пока нет сообщений</div>
             ) : chatMessages.map((m: any, i: number) => (
               <div key={i} className={`flex ${m.attributes.senderName===username?'justify-end':'justify-start'}`}>
-                <div className={`max-w-[75%] rounded-lg text-sm ${m.attributes.senderName===username?'bg-amber-800 text-white rounded-br-sm':'bg-stone-100 text-stone-800 rounded-bl-sm'}`}>
-                  {m.attributes.senderName!==username && <p className="text-xs text-amber-700 font-medium px-3 pt-2">{m.attributes.senderName}</p>}
+                <div className={`max-w-[75%] rounded-lg text-sm ${m.attributes.senderName===username?'bg-amber-accent text-primary-foreground rounded-br-sm':'bg-muted text-foreground rounded-bl-sm'}`}>
+                  {m.attributes.senderName!==username && <p className="text-xs text-amber-accent font-medium px-3 pt-2">{m.attributes.senderName}</p>}
                   <div className="p-3">
                     {(() => {
                       const text = m.attributes.content || ''
@@ -258,7 +258,7 @@ export default function ChatPage() {
             <div ref={bottomRef} />
           </div>
           {showStickers && (
-            <div className="px-4 py-2 border-t border-stone-200 flex flex-wrap gap-1.5">
+            <div className="px-4 py-2 border-t border-border flex flex-wrap gap-1.5">
               {STICKERS.map((s, i) => (
                 <button key={i} onClick={async () => {
                   await fetch('/api/social/chat/send', {
@@ -266,21 +266,21 @@ export default function ChatPage() {
                     body: JSON.stringify({ senderId: username, senderName: username, content: s, room }),
                   })
                   setShowStickers(false)
-                }} className="text-xl hover:bg-stone-100 p-1.5 rounded transition">{s}</button>
+                }} className="text-xl hover:bg-muted p-1.5 rounded transition">{s}</button>
               ))}
             </div>
           )}
-          <div className="p-4 border-t border-stone-200 flex gap-2 shrink-0 flex-wrap">
-            <button onClick={() => fileRef.current?.click()} className="px-3 py-3 bg-stone-100 rounded-lg text-sm hover:bg-stone-200 transition text-lg">📎</button>
-            <button onClick={() => setShowStickers(!showStickers)} className={`px-3 py-3 rounded-lg text-sm transition text-lg ${showStickers ? 'bg-amber-200' : 'bg-stone-100 hover:bg-stone-200'}`}>😊</button>
+          <div className="p-4 border-t border-border flex gap-2 shrink-0 flex-wrap">
+            <button onClick={() => fileRef.current?.click()} className="px-3 py-3 bg-muted rounded-lg text-sm hover:bg-secondary transition text-lg">📎</button>
+            <button onClick={() => setShowStickers(!showStickers)} className={`px-3 py-3 rounded-lg text-sm transition text-lg ${showStickers ? 'bg-secondary' : 'bg-muted hover:bg-secondary'}`}>😊</button>
             <input ref={fileRef} type="file" accept="image/*,video/*" className="hidden" onChange={handleFileSend} />
             <div className="flex-1 flex gap-2 min-w-0">
               <input value={chatInput} onChange={e => setChatInput(e.target.value)}
                 onKeyDown={e => e.key === 'Enter' && sendChat()}
                 placeholder="Напишите сообщение..."
-                className="flex-1 p-3 border border-stone-200 rounded-lg text-sm outline-none focus:ring-2 focus:ring-amber-500/20 min-w-0"/>
+                className="flex-1 p-3 border border-input rounded-lg text-sm bg-background text-foreground outline-none focus:ring-2 focus:ring-amber-accent/20 min-w-0"/>
               <button onClick={sendChat} disabled={!chatInput.trim()}
-                className="px-6 py-3 bg-amber-800 text-white rounded-lg text-sm font-medium hover:bg-amber-900 transition disabled:opacity-50">➤</button>
+                className="px-6 py-3 bg-amber-accent text-primary-foreground rounded-lg text-sm font-medium hover:bg-amber-accent-hover transition disabled:opacity-50">➤</button>
             </div>
           </div>
         </>}

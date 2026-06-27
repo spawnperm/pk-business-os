@@ -3,6 +3,7 @@ import { useState } from 'react'
 
 const items = [
   { href: '/chat', label: 'Чат', anim: 'bounce', icon: '💬' },
+  { href: '/wiki', label: 'Wiki', anim: 'glow', icon: '📖' },
   { href: '/friends', label: 'Друзья', anim: 'pop', icon: '👥' },
   { href: '/achievements', label: 'Достижения', anim: 'glow', icon: '🏆' },
   { href: '/reviews', icon: '⭐', label: 'Рецензии', anim: 'rotate' },

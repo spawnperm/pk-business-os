@@ -1,51 +1,57 @@
 @import "tailwindcss";
 
 @theme {
-  --color-background: hsl(0 0% 100%);
-  --color-background-alt: hsl(0 0% 96%);
-  --color-foreground: hsl(0 0% 3.9%);
-  --color-card: hsl(0 0% 100%);
-  --color-card-foreground: hsl(0 0% 3.9%);
-  --color-popover: hsl(0 0% 100%);
-  --color-popover-foreground: hsl(0 0% 3.9%);
-  --color-primary: hsl(0 0% 9%);
-  --color-primary-foreground: hsl(0 0% 98%);
-  --color-secondary: hsl(0 0% 96.1%);
-  --color-secondary-foreground: hsl(0 0% 9%);
-  --color-muted: hsl(0 0% 96.1%);
-  --color-muted-foreground: hsl(0 0% 45.1%);
-  --color-accent: hsl(0 0% 96.1%);
-  --color-accent-foreground: hsl(0 0% 9%);
+  --color-background: hsl(39 20% 97%);
+  --color-background-alt: hsl(39 15% 93%);
+  --color-foreground: hsl(20 14% 4%);
+  --color-card: hsl(39 25% 99%);
+  --color-card-foreground: hsl(20 14% 4%);
+  --color-popover: hsl(39 25% 99%);
+  --color-popover-foreground: hsl(20 14% 4%);
+  --color-primary: hsl(20 14% 10%);
+  --color-primary-foreground: hsl(39 20% 97%);
+  --color-secondary: hsl(39 15% 90%);
+  --color-secondary-foreground: hsl(20 14% 10%);
+  --color-muted: hsl(39 15% 92%);
+  --color-muted-foreground: hsl(20 8% 45%);
+  --color-accent: hsl(39 15% 90%);
+  --color-accent-foreground: hsl(20 14% 10%);
   --color-destructive: hsl(0 84.2% 60.2%);
-  --color-destructive-foreground: hsl(0 0% 98%);
-  --color-border: hsl(0 0% 89.8%);
-  --color-input: hsl(0 0% 89.8%);
-  --color-ring: hsl(0 0% 3.9%);
+  --color-destructive-foreground: hsl(39 20% 97%);
+  --color-border: hsl(39 15% 85%);
+  --color-input: hsl(39 15% 85%);
+  --color-ring: hsl(20 14% 10%);
+  --color-amber-accent: hsl(22 80% 35%);
+  --color-amber-accent-hover: hsl(22 80% 25%);
+  --color-amber-subtle: hsl(39 50% 90%);
   --radius: 0.5rem;
   --font-serif: 'Georgia', Cambria, 'Times New Roman', Times, serif;
 }
 
 [data-theme="dark"] {
-  --color-background: hsl(0 0% 3.9%);
-  --color-background-alt: hsl(0 0% 8%);
-  --color-foreground: hsl(0 0% 98%);
-  --color-card: hsl(0 0% 8%);
-  --color-card-foreground: hsl(0 0% 98%);
-  --color-popover: hsl(0 0% 8%);
-  --color-popover-foreground: hsl(0 0% 98%);
-  --color-primary: hsl(0 0% 98%);
-  --color-primary-foreground: hsl(0 0% 9%);
-  --color-secondary: hsl(0 0% 12%);
-  --color-secondary-foreground: hsl(0 0% 98%);
-  --color-muted: hsl(0 0% 12%);
-  --color-muted-foreground: hsl(0 0% 60%);
-  --color-accent: hsl(0 0% 12%);
-  --color-accent-foreground: hsl(0 0% 98%);
-  --color-destructive: hsl(0 62.8% 30.6%);
-  --color-destructive-foreground: hsl(0 0% 98%);
-  --color-border: hsl(0 0% 14.9%);
-  --color-input: hsl(0 0% 14.9%);
-  --color-ring: hsl(0 0% 83.1%);
+  --color-background: hsl(20 15% 6%);
+  --color-background-alt: hsl(20 10% 10%);
+  --color-foreground: hsl(39 15% 88%);
+  --color-card: hsl(20 12% 9%);
+  --color-card-foreground: hsl(39 15% 88%);
+  --color-popover: hsl(20 12% 9%);
+  --color-popover-foreground: hsl(39 15% 88%);
+  --color-primary: hsl(39 15% 88%);
+  --color-primary-foreground: hsl(20 15% 6%);
+  --color-secondary: hsl(20 10% 16%);
+  --color-secondary-foreground: hsl(39 15% 88%);
+  --color-muted: hsl(20 10% 14%);
+  --color-muted-foreground: hsl(39 10% 55%);
+  --color-accent: hsl(22 30% 18%);
+  --color-accent-foreground: hsl(39 15% 88%);
+  --color-destructive: hsl(0 62.8% 40%);
+  --color-destructive-foreground: hsl(39 15% 88%);
+  --color-border: hsl(20 10% 18%);
+  --color-input: hsl(20 10% 18%);
+  --color-ring: hsl(22 60% 50%);
+  --color-amber-accent: hsl(22 80% 55%);
+  --color-amber-accent-hover: hsl(22 80% 65%);
+  --color-amber-subtle: hsl(22 30% 16%);
 }
 
 body {
