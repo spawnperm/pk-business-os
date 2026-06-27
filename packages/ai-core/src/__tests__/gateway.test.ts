@@ -87,6 +87,19 @@ describe('AiGateway', () => {
     );
   });
 
+  it('throws on non-200 HTTP status', async () => {
+    const gateway = new AiGateway();
+    gateway.configure([{ name: 'openai', model: 'gpt-4', priority: 1 }]);
+
+    const savedFetch = globalThis.fetch;
+    globalThis.fetch = async () => new Response('Rate limit', { status: 429 });
+    await assert.rejects(
+      () => gateway.complete({ model: 'gpt-4', messages: [{ role: 'user', content: 'Hi' }] }),
+      (err: any) => err.message.includes('429'),
+    );
+    globalThis.fetch = savedFetch;
+  });
+
   it('stream() calls onChunk with deltas', async () => {
     const gateway = new AiGateway();
     gateway.configure([

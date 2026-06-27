@@ -35,7 +35,9 @@ export class AnthropicProvider implements ILLMProvider {
     }
 
     const data = await response.json();
-    return data.content.map((block: any) => block.text).join('');
+    const content = data?.content?.map((block: any) => block.text).join('');
+    if (typeof content !== 'string') throw new Error('Anthropic: unexpected response format');
+    return content;
   }
 
   async stream(
@@ -68,7 +70,8 @@ export class AnthropicProvider implements ILLMProvider {
     response: Response,
     onChunk: (chunk: string) => void,
   ): Promise<string> {
-    const reader = response.body!.getReader();
+    if (!response.body) throw new Error('Anthropic: no response body');
+    const reader = response.body.getReader();
     const decoder = new TextDecoder();
     let buffer = '';
     let fullContent = '';

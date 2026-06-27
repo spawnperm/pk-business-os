@@ -31,7 +31,9 @@ export class OllamaProvider implements ILLMProvider {
     }
 
     const data = await response.json();
-    return data.message?.content ?? '';
+    const content = data?.message?.content;
+    if (typeof content !== 'string') throw new Error('Ollama: unexpected response format');
+    return content;
   }
 
   async stream(
@@ -62,7 +64,8 @@ export class OllamaProvider implements ILLMProvider {
     response: Response,
     onChunk: (chunk: string) => void,
   ): Promise<string> {
-    const reader = response.body!.getReader();
+    if (!response.body) throw new Error('Ollama: no response body');
+    const reader = response.body.getReader();
     const decoder = new TextDecoder();
     let buffer = '';
     let fullContent = '';
