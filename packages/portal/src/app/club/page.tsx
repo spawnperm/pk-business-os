@@ -1282,8 +1282,8 @@ export default function ClubPage() {
             Ничего не найдено
           </div>
         )}
-        {filtered.map((authorData: any) => (
-          <div key={authorData.author}>
+        {filtered.map((authorData: any, idx: number) => (
+          <div key={`${authorData.author}-${idx}`}>
             <div style={SHELF_STYLE}>
               <div style={{ height: '2px', background: '#C09838', opacity: 0.5 }} />
             </div>
