@@ -2,20 +2,21 @@
 import { useState } from 'react'
 
 const items = [
-  { href: '/chat', label: 'Чат', anim: 'bounce', icon: '💬' },
-  { href: '/wiki', label: 'Wiki', anim: 'glow', icon: '📖' },
-  { href: '/friends', label: 'Друзья', anim: 'pop', icon: '👥' },
-  { href: '/achievements', label: 'Достижения', anim: 'glow', icon: '🏆' },
-  { href: '/reviews', icon: '⭐', label: 'Рецензии', anim: 'rotate' },
-  { href: '/profile/ffb6524e-e917-4459-bca6-0ff3ccc75764', icon: '👤', label: 'Профиль', anim: 'shake' },
-  { href: '/search', icon: '🔍', label: 'Поиск', anim: 'wiggle' },
-  { href: '/news', icon: '📰', label: 'Новости', anim: 'dangle' },
-  { href: '/events', icon: '🎟️', label: 'События', anim: 'flip' },
-  { href: '/store', icon: '🛒', label: 'Магазин', anim: 'expand' },
-  { href: '/club', icon: '📚', label: 'Книжная полка', anim: 'glow' },
-  { href: '/admin', icon: '🖥️', label: 'Админка', anim: 'spin' },
-  { href: '/help', icon: '❓', label: 'Помощь', anim: 'pop' },
-  { href: '/about', icon: '🏛️', label: 'О музее', anim: 'slide' },
+  { href: '/chat', label: 'Чат', anim: 'anim-chat-wiggle', icon: '💬' },
+  { href: '/chat', label: 'Чат', anim: 'anim-chat-glow', icon: '💬', suffix: '+✨' },
+  { href: '/wiki', label: 'Wiki', anim: 'anim-wiki-flip', icon: '📖' },
+  { href: '/friends', label: 'Друзья', anim: 'anim-friends-bump', icon: '👥' },
+  { href: '/achievements', label: 'Достижения', anim: 'anim-achieve-glow', icon: '🏆' },
+  { href: '/reviews', icon: '⭐', label: 'Рецензии', anim: 'anim-review-sparkle' },
+  { href: '/profile/ffb6524e-e917-4459-bca6-0ff3ccc75764', icon: '👤', label: 'Профиль', anim: 'anim-profile-shake' },
+  { href: '/search', icon: '🔍', label: 'Поиск', anim: 'anim-search-pulse' },
+  { href: '/news', icon: '📰', label: 'Новости', anim: 'anim-news-slide' },
+  { href: '/events', icon: '🎟️', label: 'События', anim: 'anim-events-flip' },
+  { href: '/store', icon: '🛒', label: 'Магазин', anim: 'anim-store-sway' },
+  { href: '/club', icon: '📚', label: 'Книжная полка', anim: 'anim-book-open' },
+  { href: '/admin', icon: '🖥️', label: 'Админка', anim: 'anim-admin-spin' },
+  { href: '/help', icon: '❓', label: 'Помощь', anim: 'anim-help-float' },
+  { href: '/about', icon: '🏛️', label: 'О музее', anim: 'anim-about-sway' },
 ]
 
 export default function Sidebar({ mobileOpen = false, onClose = () => {} }: { mobileOpen?: boolean; onClose?: () => void }) {
@@ -25,19 +26,19 @@ export default function Sidebar({ mobileOpen = false, onClose = () => {} }: { mo
     <>
       <div className="flex-1 py-2 space-y-0.5 overflow-y-auto">
         {items.map((item) => (
-          <a key={item.href} href={item.href} onClick={onClose}
-            className={`flex items-center gap-3 px-3 py-2.5 text-sm hover:bg-muted transition-colors whitespace-nowrap anim-${item.anim}`}
+          <a key={`${item.href}-${item.suffix || ''}`} href={item.href} onClick={onClose}
+            className={`flex items-center gap-3 px-3 py-2.5 text-sm hover:bg-muted transition-colors whitespace-nowrap ${item.anim}`}
             title={collapsed && !mobileOpen ? item.label : undefined}>
-            <span className="text-base shrink-0 w-5 text-center">{item.icon}</span>
-            {(!collapsed || mobileOpen) && <span className="text-foreground truncate">{item.label}</span>}
+            <span className="text-base shrink-0 w-5 text-center anim-target">{item.icon}</span>
+            {(!collapsed || mobileOpen) && <span className="text-foreground truncate">{item.label}{item.suffix ? <span className="text-[10px] text-muted-foreground ml-1">{item.suffix}</span> : ''}</span>}
           </a>
         ))}
       </div>
       <div className="border-t border-border shrink-0">
         <a href="/settings" onClick={onClose}
-          className={`flex items-center gap-3 px-3 py-2.5 text-sm hover:bg-muted transition-colors anim-wrench ${collapsed && !mobileOpen ? 'justify-center' : ''}`}
+          className={`flex items-center gap-3 px-3 py-2.5 text-sm hover:bg-muted transition-colors anim-settings-turn ${collapsed && !mobileOpen ? 'justify-center' : ''}`}
           title={collapsed && !mobileOpen ? 'Настройки' : undefined}>
-          <span className="text-base shrink-0 w-5 text-center">⚙️</span>
+          <span className="text-base shrink-0 w-5 text-center anim-target">⚙️</span>
           {(!collapsed || mobileOpen) && <span className="text-foreground truncate">Настройки</span>}
         </a>
       </div>

@@ -73,3 +73,194 @@ h1, h2, h3, h4, h5, h6 {
     border-color: var(--color-border);
   }
 }
+
+/* ════════════════════════════════════
+   Sidebar Hover Animations
+   Each sidebar button gets a unique animation
+   ════════════════════════════════════ */
+
+/* 1. Чат — wiggle left-right */
+.anim-chat-wiggle:hover .anim-target {
+  animation: chatWiggle 0.4s ease-in-out;
+}
+
+/* 1b. Чат — glow pulse (second variant) */
+.anim-chat-glow:hover .anim-target {
+  animation: chatGlow 0.8s ease-in-out infinite alternate;
+}
+
+/* 2. Wiki — book page flip 3D */
+.anim-wiki-flip:hover .anim-target {
+  animation: wikiFlip 0.5s ease-in-out;
+  transform-style: preserve-3d;
+}
+
+/* 3. Друзья — bump together */
+.anim-friends-bump:hover .anim-target {
+  animation: friendsBump 0.5s ease-in-out;
+}
+
+/* 4. Достижения — rainbow border glow */
+.anim-achieve-glow:hover .anim-target {
+  animation: achieveGlow 1s ease-in-out infinite alternate;
+}
+
+/* 5. Рецензии — sparkle shine sweep */
+.anim-review-sparkle:hover .anim-target {
+  animation: reviewSparkle 0.6s ease-in-out;
+}
+
+/* 6. Профиль — aggressive shake */
+.anim-profile-shake:hover .anim-target {
+  animation: profileShake 0.5s ease-in-out;
+}
+
+/* 7. Поиск — pulse scale */
+.anim-search-pulse:hover .anim-target {
+  animation: searchPulse 0.6s ease-in-out infinite alternate;
+}
+
+/* 8. Новости — slide right + fade */
+.anim-news-slide:hover .anim-target {
+  animation: newsSlide 0.4s ease-out;
+}
+
+/* 9. События — 3D flip Y */
+.anim-events-flip:hover .anim-target {
+  animation: eventsFlip 0.6s ease-in-out;
+}
+
+/* 10. Магазин — cart sway */
+.anim-store-sway:hover .anim-target {
+  animation: storeSway 0.5s ease-in-out infinite alternate;
+}
+
+/* 11. Книжная полка — book open skew */
+.anim-book-open:hover .anim-target {
+  animation: bookOpen 0.5s ease-in-out;
+}
+
+/* 12. Админка — fast spin */
+.anim-admin-spin:hover .anim-target {
+  animation: adminSpin 0.7s ease-in-out;
+}
+
+/* 13. Помощь — float up/down */
+.anim-help-float:hover .anim-target {
+  animation: helpFloat 0.6s ease-in-out infinite alternate;
+}
+
+/* 14. О музее — column sway */
+.anim-about-sway:hover .anim-target {
+  animation: aboutSway 0.5s ease-in-out infinite alternate;
+}
+
+/* 15. Настройки — wrench turn + snap */
+.anim-settings-turn:hover .anim-target {
+  animation: settingsTurn 0.5s ease-in-out;
+}
+
+/* ════════════════════════════
+   Keyframes
+   ════════════════════════════ */
+
+@keyframes chatWiggle {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-3px); }
+  40% { transform: translateX(3px); }
+  60% { transform: translateX(-2px); }
+  80% { transform: translateX(2px); }
+}
+
+@keyframes chatGlow {
+  0% { filter: drop-shadow(0 0 2px var(--color-amber-accent)); transform: scale(1); }
+  100% { filter: drop-shadow(0 0 8px var(--color-amber-accent)); transform: scale(1.15); }
+}
+
+@keyframes wikiFlip {
+  0% { transform: perspective(200px) rotateY(0); }
+  50% { transform: perspective(200px) rotateY(30deg); }
+  100% { transform: perspective(200px) rotateY(0); }
+}
+
+@keyframes friendsBump {
+  0%, 100% { transform: translateX(0); }
+  30% { transform: translateX(-5px); }
+  60% { transform: translateX(4px); }
+}
+
+@keyframes achieveGlow {
+  0% { filter: drop-shadow(0 0 2px gold); }
+  50% { filter: drop-shadow(0 0 8px gold) drop-shadow(0 0 12px orange); }
+  100% { filter: drop-shadow(0 0 2px gold); }
+}
+
+@keyframes reviewSparkle {
+  0% { transform: scale(1) rotate(0); opacity: 1; }
+  25% { transform: scale(1.3) rotate(-10deg); opacity: 0.9; }
+  50% { transform: scale(0.9) rotate(5deg); opacity: 1; }
+  75% { transform: scale(1.2) rotate(-5deg); opacity: 0.95; }
+  100% { transform: scale(1) rotate(0); opacity: 1; }
+}
+
+@keyframes profileShake {
+  0%, 100% { transform: translateX(0) rotate(0); }
+  15% { transform: translateX(-4px) rotate(-5deg); }
+  30% { transform: translateX(4px) rotate(5deg); }
+  45% { transform: translateX(-3px) rotate(-3deg); }
+  60% { transform: translateX(3px) rotate(3deg); }
+  75% { transform: translateX(-2px) rotate(-2deg); }
+  90% { transform: translateX(2px) rotate(2deg); }
+}
+
+@keyframes searchPulse {
+  0% { transform: scale(1); opacity: 0.7; }
+  100% { transform: scale(1.25); opacity: 1; }
+}
+
+@keyframes newsSlide {
+  0% { transform: translateX(-10px); opacity: 0.3; }
+  100% { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes eventsFlip {
+  0% { transform: perspective(200px) rotateY(0); }
+  50% { transform: perspective(200px) rotateY(180deg); }
+  100% { transform: perspective(200px) rotateY(360deg); }
+}
+
+@keyframes storeSway {
+  0% { transform: translateX(0) rotate(0); }
+  50% { transform: translateX(4px) rotate(8deg); }
+  100% { transform: translateX(0) rotate(0); }
+}
+
+@keyframes bookOpen {
+  0% { transform: perspective(200px) rotateY(0) skewX(0); }
+  30% { transform: perspective(200px) rotateY(20deg) skewX(-5deg); }
+  60% { transform: perspective(200px) rotateY(-10deg) skewX(3deg); }
+  100% { transform: perspective(200px) rotateY(0) skewX(0); }
+}
+
+@keyframes adminSpin {
+  0% { transform: rotate(0); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes helpFloat {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-6px); }
+}
+
+@keyframes aboutSway {
+  0% { transform: rotate(0); }
+  50% { transform: rotate(4deg); }
+  100% { transform: rotate(0); }
+}
+
+@keyframes settingsTurn {
+  0% { transform: rotate(0); }
+  40% { transform: rotate(60deg); }
+  70% { transform: rotate(-10deg); }
+  100% { transform: rotate(0); }
+}
