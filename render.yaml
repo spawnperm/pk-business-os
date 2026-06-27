@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: pk-portal
+    env: node
+    rootDir: packages/portal
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: CORE_API_URL
+        value: https://pk-core-api.onrender.com

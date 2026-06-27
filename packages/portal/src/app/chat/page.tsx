@@ -78,48 +78,31 @@ export default function ChatPage() {
     e.target.value = ''
   }
 
-  const findAnswer = (q: string): { found: boolean; text: string } => {
-    const query = q.toLowerCase().trim()
-    for (const [key, data] of Object.entries(BOOKS)) {
-      if (query.includes(key)) return { found: true, text: `📖 Эта книга есть на нашей книжной полке!\n\n«${key.charAt(0).toUpperCase() + key.slice(1)}» — ${data.author}, ${data.year}.\n\n${data.desc}` }
-    }
-    const authors = ['пушкин', 'толстой', 'достоевский', 'чехов', 'гоголь', 'лермонтов', 'булгаков', 'тургенев', 'пелевин', 'солженицын', 'чехов', 'гончаров', 'островский']
-    for (const author of authors) {
-      if (query.includes(author)) {
-        const books = Object.entries(BOOKS).filter(([, d]) => d.author.toLowerCase().includes(author))
-        if (books.length > 0) return { found: true, text: `📖 Произведения ${books[0][1].author} есть на нашей книжной полке:\n${books.map(([n]) => '• ' + n.charAt(0).toUpperCase() + n.slice(1)).join('\n')}\n\nСпросите подробнее о любом из них.` }
-      }
-    }
-    return { found: false, text: '' }
-  }
+  const SYSTEM_PROMPT = 'Ты — Библиотекарь, ИИ-помощник Литературного дома (Пермь). Ты эксперт по мировой литературе. Отвечай кратко, по делу, на русском. Если тебя приветствуют — поприветствуй в ответ и предложи спросить о книгах. Если спрашивают о книге — расскажи о ней: автор, сюжет, значение. Если не знаешь — признайся и предложи уточнить. Используй свои знания, не ищи в интернете без необходимости.'
 
-  const webSearch = async (query: string): Promise<string> => {
+  const GREETINGS = ['привет', 'здравствуй', 'здравствуйте', 'hello', 'hi', 'ку', 'хай']
+
+  const isGreeting = (q: string): boolean => GREETINGS.some(g => q.toLowerCase().includes(g))
+
+  const sendToGemini = async (history: {role: string; text: string}[]): Promise<string> => {
+    const key = localStorage.getItem('pk_gemini_key') || ''
+    if (!key) return ''
     try {
-      const res = await fetch('https://api.duckduckgo.com/?q=' + encodeURIComponent(query + ' книга') + '&format=json&no_html=1')
+      const contents = history.map(m => ({
+        role: m.role === 'ai' ? 'model' : 'user',
+        parts: [{ text: m.text }]
+      }))
+      const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=' + key, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
+          contents,
+          generationConfig: { temperature: 0.7, maxOutputTokens: 800 }
+        })
+      })
       const data = await res.json()
-      let result = ''
-
-      // Abstract
-      if (data.AbstractText) {
-        result += data.AbstractText
-        if (data.AbstractURL) result += '\n\n📎 Источник: ' + data.AbstractURL
-      }
-
-      // Related topics
-      if (data.RelatedTopics?.length > 0) {
-        const topics = data.RelatedTopics.slice(0, 5)
-        for (const t of topics) {
-          const text = typeof t === 'object' ? t.Text : t
-          if (text && !result.includes(text)) result += '\n• ' + (typeof text === 'string' ? text.substring(0, 300) : '')
-        }
-      }
-
-      // Definition
-      if (data.Definition && data.Definition !== data.AbstractText) {
-        result += '\n\n📖 Определение: ' + data.Definition
-      }
-
-      return result || ''
+      return data?.candidates?.[0]?.content?.parts?.[0]?.text || ''
     } catch { return '' }
   }
 
@@ -127,27 +110,26 @@ export default function ChatPage() {
     if (!input.trim() || loading) return
     const userText = input.trim()
     setInput('')
-    setMessages(prev => [...prev, { role: 'user', text: userText }])
+    const newMessages = [...messages, { role: 'user' as const, text: userText }]
+    setMessages(newMessages)
     setLoading(true)
 
-    const local = findAnswer(userText)
-    if (local.found) {
-      setTimeout(() => {
-        setMessages(prev => [...prev, { role: 'ai', text: local.text }])
-        setLoading(false)
-      }, 400)
+    // Try Gemini first
+    const geminiReply = await sendToGemini(newMessages)
+    if (geminiReply) {
+      setMessages(prev => [...prev, { role: 'ai', text: geminiReply }])
+      setLoading(false)
       return
     }
 
-    // Web search with "нет на полке" message
-    let msg = '🔍 Этой книги нет на нашей книжной полке. Ищу информацию в интернете...\n\n'
-    const searchResult = await webSearch(userText)
-    if (searchResult) {
-      msg += searchResult
-    } else {
-      msg += 'К сожалению, не удалось найти информацию об этом произведении. Попробуйте изменить запрос.'
+    // Fallback: local knowledge
+    if (isGreeting(userText)) {
+      setMessages(prev => [...prev, { role: 'ai', text: 'Здравствуйте! Я Библиотекарь, ИИ-помощник. Могу рассказать о книгах, авторах и литературе. Спросите меня о чём-нибудь! 📚' }])
+      setLoading(false)
+      return
     }
-    setMessages(prev => [...prev, { role: 'ai', text: msg }])
+
+    setMessages(prev => [...prev, { role: 'ai', text: 'Извините, я не знаю ответа. Попробуйте задать вопрос иначе или спросить о другой книге.' }])
     setLoading(false)
   }
 
