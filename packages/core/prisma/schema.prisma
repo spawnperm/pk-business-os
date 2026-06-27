@@ -174,6 +174,7 @@ model AiProvider {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
   @@unique([tenantKey, name])
+  @@index([tenantKey])
   @@map("ai_providers")
   @@schema("pk_ai")
 }
@@ -186,6 +187,7 @@ model AiChatSession {
   providerName String?
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
+  @@index([tenantKey])
   @@map("ai_chat_sessions")
   @@schema("pk_ai")
 }
@@ -201,6 +203,7 @@ model AiDocument {
   chunks      AiDocumentChunk[]
   createdAt   DateTime         @default(now())
   updatedAt   DateTime         @updatedAt
+  @@index([tenantKey])
   @@map("ai_documents")
   @@schema("pk_ai")
 }

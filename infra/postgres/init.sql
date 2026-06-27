@@ -9,6 +9,10 @@ GRANT ALL ON SCHEMA pk TO pk;
 CREATE SCHEMA IF NOT EXISTS _core;
 GRANT ALL ON SCHEMA _core TO pk;
 
+-- pk_ai schema — AI layer (providers, sessions, RAG)
+CREATE SCHEMA IF NOT EXISTS pk_ai;
+GRANT ALL ON SCHEMA pk_ai TO pk;
+
 -- lit_house_data — Literary House tenant data
 CREATE SCHEMA IF NOT EXISTS lit_house_data;
 GRANT ALL ON SCHEMA lit_house_data TO pk;
