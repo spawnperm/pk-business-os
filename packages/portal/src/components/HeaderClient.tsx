@@ -26,7 +26,7 @@ export default function HeaderClient() {
           <div className="flex items-center gap-2">
             {/* Mobile menu button */}
             <button onClick={() => setMobileMenu(true)} className="md:hidden text-xl p-1" title="Меню">☰</button>
-            <a href="/" className="text-lg md:text-2xl font-bold text-amber-900 dark:text-amber-400 truncate max-w-[180px] md:max-w-none">
+            <a href="/" className="text-lg md:text-2xl font-bold text-amber-accent truncate max-w-[180px] md:max-w-none">
               Литературный дом
             </a>
           </div>
@@ -37,10 +37,10 @@ export default function HeaderClient() {
             {user ? (
               <div className="flex items-center gap-1 md:gap-2">
                 <a href="/settings" className="text-xs md:text-sm text-muted-foreground hover:text-foreground transition truncate max-w-[80px] md:max-w-none">{user}</a>
-                <button onClick={logout} className="px-2 md:px-3 py-1.5 bg-amber-800 text-white rounded-lg text-xs hover:bg-amber-900 transition">Выйти</button>
+                <button onClick={logout} className="px-2 md:px-3 py-1.5 bg-amber-accent text-primary-foreground rounded-lg text-xs hover:bg-amber-accent-hover transition">Выйти</button>
               </div>
             ) : (
-              <a href="/login" className="px-3 md:px-4 py-1.5 bg-amber-800 text-white rounded-lg text-xs md:text-sm hover:bg-amber-900 transition whitespace-nowrap">Войти</a>
+              <a href="/login" className="px-3 md:px-4 py-1.5 bg-amber-accent text-primary-foreground rounded-lg text-xs md:text-sm hover:bg-amber-accent-hover transition whitespace-nowrap">Войти</a>
             )}
           </div>
         </div>
