@@ -19,7 +19,7 @@ const BOOKS: BookData = {
 }
 
 export default function ChatPage() {
-  const [mode, setMode] = useState<'ai' | 'people'>('ai')
+  const [mode, setMode] = useState<'ai' | 'people' | 'pk'>('ai')
   const [messages, setMessages] = useState<{role: string; text: string}[]>([
     { role: 'ai', text: 'Здравствуйте! Я Библиотекарь — ИИ-помощник Литературного дома. Спросите меня о любой книге, авторе или литературном произведении.' }
   ])
@@ -106,6 +106,17 @@ export default function ChatPage() {
     } catch { return '' }
   }
 
+  const sendToPkAi = async (history: {role: string; text: string}[]): Promise<string> => {
+    const msgs = history.map(m => ({ role: m.role === 'ai' ? 'assistant' : 'user', content: m.text }));
+    const res = await fetch('/api/ai/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Tenant': 'lit_house' },
+      body: JSON.stringify({ messages: msgs }),
+    });
+    const data = await res.json();
+    return data.response || '';
+  }
+
   const send = async () => {
     if (!input.trim() || loading) return
     const userText = input.trim()
@@ -113,6 +124,15 @@ export default function ChatPage() {
     const newMessages = [...messages, { role: 'user' as const, text: userText }]
     setMessages(newMessages)
     setLoading(true)
+
+    if (mode === 'pk') {
+      const pkReply = await sendToPkAi(newMessages)
+      if (pkReply) {
+        setMessages(prev => [...prev, { role: 'ai', text: pkReply }])
+        setLoading(false)
+        return
+      }
+    }
 
     // Try Gemini first
     const geminiReply = await sendToGemini(newMessages)
@@ -146,6 +166,7 @@ export default function ChatPage() {
             </div>
           </div>
           <div className="flex gap-1 bg-stone-100 rounded-lg p-0.5">
+            <button onClick={() => setMode('pk')} className={`px-3 py-1.5 rounded-md text-xs font-medium transition ${mode === 'pk' ? 'bg-white text-amber-800 shadow-sm' : 'text-stone-500 hover:text-stone-700'}`}>PK AI</button>
             <button onClick={() => setMode('ai')} className={`px-3 py-1.5 rounded-md text-xs font-medium transition ${mode === 'ai' ? 'bg-white text-amber-800 shadow-sm' : 'text-stone-500 hover:text-stone-700'}`}>Библиотекарь</button>
             <button onClick={() => setMode('people')} className={`px-3 py-1.5 rounded-md text-xs font-medium transition ${mode === 'people' ? 'bg-white text-amber-800 shadow-sm' : 'text-stone-500 hover:text-stone-700'}`}>Чат</button>
           </div>
