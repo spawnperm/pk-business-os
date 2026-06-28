@@ -1,5 +1,6 @@
 'use client'
 import { useState, useMemo } from 'react'
+import { useSearchParams } from 'next/navigation'
 
 const AUTHORS = [
   {
@@ -1229,7 +1230,8 @@ const SHELF_STYLE = {
 }
 
 export default function ClubPage() {
-  const [search, setSearch] = useState('')
+  const searchParams = useSearchParams()
+  const [search, setSearch] = useState(searchParams.get('search') || '')
 
   const filtered = useMemo(() => {
     if (!search.trim()) return AUTHORS.map(a => ({ ...a, books: Object.entries(a).filter(([k]) => k !== 'author' && k !== 'fullWorks') }))

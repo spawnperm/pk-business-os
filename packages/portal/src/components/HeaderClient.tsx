@@ -63,7 +63,7 @@ export default function HeaderClient() {
               <form onSubmit={handleSearch} className="flex items-center">
                 <input ref={searchRef} value={searchQuery} onChange={e => setSearchQuery(e.target.value)}
                   className="w-32 md:w-48 px-3 py-1.5 text-sm border border-input rounded-lg bg-background text-foreground outline-none focus:ring-1 focus:ring-amber-accent"
-                  placeholder="Поиск..." onBlur={() => { if (!searchQuery) setShowSearch(false) }} />
+                  placeholder="Поиск..." />
               </form>
             ) : (
               <button onClick={() => setShowSearch(true)} className="px-2 py-1.5 text-sm hover:bg-muted rounded-lg transition" data-tooltip="Поиск">🔍</button>
