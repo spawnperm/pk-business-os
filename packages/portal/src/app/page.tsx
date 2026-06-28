@@ -7,8 +7,8 @@ const buttons = [
 export default function HomePage() {
   return (
     <div className="container mx-auto px-4 py-16">
-      <section className="text-center mb-20 animate-fade-in-up">
-        <h1 className="text-5xl font-bold mb-4">Литературный дом</h1>
+      <section className="text-center mb-20">
+        <h1 className="text-5xl font-bold text-foreground mb-4">Литературный дом</h1>
         <p className="text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
           Литературный музей Пермского края — пространство, где оживает слово
         </p>
