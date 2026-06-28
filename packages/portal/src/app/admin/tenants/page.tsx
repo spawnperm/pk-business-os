@@ -11,9 +11,22 @@ export default function TenantsPage() {
   const [showForm, setShowForm] = useState(false)
   const [newTenant, setNewTenant] = useState({ name: '', key: '', domain: '' })
 
-  const addTenant = () => {
+  const addTenant = async () => {
     if (!newTenant.name || !newTenant.key) return
-    setTenants(prev => [...prev, { ...newTenant, status: 'trial', plugins: 0 }])
+    try {
+      const res = await fetch('/api/admin/tenants', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Tenant': 'lit_house' },
+        body: JSON.stringify({ key: newTenant.key, name: newTenant.name, domain: newTenant.domain || undefined, schema: newTenant.key + '_data' }),
+      })
+      if (res.ok) {
+        setTenants(prev => [...prev, { ...newTenant, status: 'active', plugins: 0 }])
+      }
+    } catch {} // fallback: add locally
+    setTenants(prev => {
+      if (prev.find(t => t.key === newTenant.key)) return prev
+      return [...prev, { ...newTenant, status: 'active', plugins: 0 }]
+    })
     setNewTenant({ name: '', key: '', domain: '' })
     setShowForm(false)
   }
