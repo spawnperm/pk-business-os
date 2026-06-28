@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="260" viewBox="0 0 1200 260">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2A1A05"/>
+      <stop offset="100%" stop-color="#1a0f00"/>
+    </linearGradient>
+    <linearGradient id="shelf" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#A07828"/>
+      <stop offset="30%" stop-color="#8B6914"/>
+      <stop offset="70%" stop-color="#6B4F10"/>
+      <stop offset="100%" stop-color="#4A3510"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="260" fill="url(#wall)"/>
+  <line x1="0" y1="60" x2="1200" y2="60" stroke="#4A3510" stroke-width="0.5" opacity="0.3"/>
+  <line x1="0" y1="120" x2="1200" y2="120" stroke="#4A3510" stroke-width="0.5" opacity="0.3"/>
+  <line x1="0" y1="180" x2="1200" y2="180" stroke="#4A3510" stroke-width="0.5" opacity="0.3"/>
+  <!-- Shelf 1 -->
+  <rect x="0" y="58" width="1200" height="8" fill="url(#shelf)" rx="1"/>
+  <rect x="0" y="58" width="1200" height="2" fill="#C09838" opacity="0.4"/>
+  <!-- Shelf 2 -->
+  <rect x="0" y="128" width="1200" height="8" fill="url(#shelf)" rx="1"/>
+  <rect x="0" y="128" width="1200" height="2" fill="#C09838" opacity="0.4"/>
+  <!-- Shelf 3 -->
+  <rect x="0" y="198" width="1200" height="8" fill="url(#shelf)" rx="1"/>
+  <rect x="0" y="198" width="1200" height="2" fill="#C09838" opacity="0.4"/>
+  <!-- Shelf 4 (bottom) -->
+  <rect x="0" y="252" width="1200" height="8" fill="url(#shelf)" rx="1"/>
+  <!-- Dividers between shelves -->
+  <g fill="#5A4210" opacity="0.5">
+    <rect x="100" y="66" width="4" height="62"/>
+    <rect x="300" y="66" width="4" height="62"/>
+    <rect x="500" y="66" width="4" height="62"/>
+    <rect x="700" y="66" width="4" height="62"/>
+    <rect x="900" y="66" width="4" height="62"/>
+    <rect x="1100" y="66" width="4" height="62"/>
+    <rect x="200" y="136" width="4" height="62"/>
+    <rect x="400" y="136" width="4" height="62"/>
+    <rect x="600" y="136" width="4" height="62"/>
+    <rect x="800" y="136" width="4" height="62"/>
+    <rect x="1000" y="136" width="4" height="62"/>
+  </g>
+</svg>
