@@ -26,8 +26,6 @@ const LABELS: Record<string, string> = {
   'graph': 'Граф литературы',
   'research': 'Deep Research',
   'documents': 'Документы',
-  'providers': 'AI-провайдеры',
-  'tenants': 'Федерация',
 }
 
 export default function Breadcrumbs() {

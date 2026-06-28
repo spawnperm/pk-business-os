@@ -1,4 +1,5 @@
 'use client'
+import { Suspense } from 'react'
 import { useState, useMemo } from 'react'
 import { useSearchParams } from 'next/navigation'
 
@@ -1229,7 +1230,7 @@ const SHELF_STYLE = {
   boxShadow: '0 -2px 4px rgba(0,0,0,0.3), 0 3px 6px rgba(0,0,0,0.4)',
 }
 
-export default function ClubPage() {
+function ClubContent() {
   const searchParams = useSearchParams()
   const [search, setSearch] = useState(searchParams.get('search') || '')
 
@@ -1338,5 +1339,11 @@ export default function ClubPage() {
   )
 }
 
-
+export default function ClubPage() {
+  return (
+    <Suspense fallback={<div className="container mx-auto px-4 py-8 text-center text-muted-foreground">Загрузка...</div>}>
+      <ClubContent />
+    </Suspense>
+  )
+}
 
