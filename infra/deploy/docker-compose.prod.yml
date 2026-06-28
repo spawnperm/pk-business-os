@@ -1,0 +1,100 @@
+# PK Business OS — Production Deployment
+# Use: docker compose -f infra/deploy/docker-compose.prod.yml up -d
+
+services:
+  postgres:
+    image: postgres:17.4
+    container_name: pk-postgres
+    restart: unless-stopped
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./infra/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql
+    env_file: ../../.env
+    environment:
+      POSTGRES_DB: ${PG_DB}
+      POSTGRES_USER: ${PG_USER}
+      POSTGRES_PASSWORD: ${PG_PASSWORD}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${PG_USER} -d ${PG_DB}"]
+      interval: 10s
+    networks:
+      - pk-network
+
+  minio:
+    image: quay.io/minio/minio:latest
+    container_name: pk-minio
+    restart: unless-stopped
+    volumes:
+      - minio_data:/data
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+    command: server /data --console-address ":9001"
+    networks:
+      - pk-network
+
+  core-api:
+    build:
+      context: ../../packages/core
+      dockerfile: Dockerfile
+    container_name: pk-core
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:4000:4000"
+    depends_on:
+      postgres: { condition: service_healthy }
+    env_file: ../../.env
+    environment:
+      DATABASE_URL: postgresql://${PG_USER}:${PG_PASSWORD}@postgres:5432/${PG_DB}?schema=pk
+    networks:
+      - pk-network
+
+  portal:
+    build:
+      context: ../../packages/portal
+      dockerfile: Dockerfile
+    container_name: pk-portal
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      core-api: { condition: service_started }
+    environment:
+      CORE_API_URL: http://core-api:4000
+      NEXT_PUBLIC_CORE_API_URL: https://${DOMAIN}/api
+    networks:
+      - pk-network
+
+  nginx:
+    image: nginx:alpine
+    container_name: pk-nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./ssl:/etc/nginx/ssl:ro
+      - certbot_data:/var/www/certbot
+    depends_on:
+      - portal
+    networks:
+      - pk-network
+
+  certbot:
+    image: certbot/certbot
+    container_name: pk-certbot
+    volumes:
+      - certbot_data:/var/www/certbot
+      - ./ssl:/etc/letsencrypt
+    profiles:
+      - certbot
+
+volumes:
+  pgdata:
+  minio_data:
+  certbot_data:
+
+networks:
+  pk-network:
+    driver: bridge
