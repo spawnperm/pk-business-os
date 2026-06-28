@@ -4,6 +4,6 @@ import { AppModule } from './app.module';
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
   app.setGlobalPrefix('api/v1');
-  await app.listen(process.env.CORE_API_PORT || 4000);
+  await app.listen(process.env.PORT || process.env.CORE_API_PORT || 4000);
 }
 bootstrap();
