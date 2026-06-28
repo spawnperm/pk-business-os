@@ -38,13 +38,26 @@ export default function HeaderClient() {
     setUser(null)
   }
 
+  const NAV_MAP: Record<string, string> = {
+    лента: '/social', чат: '/chat', библиотекарь: '/chat', wiki: '/wiki',
+    друзья: '/friends', достижения: '/achievements', рецензии: '/reviews',
+    профиль: '/profile/ffb6524e-e917-4459-bca6-0ff3ccc75764', поиск: '/search',
+    события: '/events', магазин: '/store', книжная: '/club', полка: '/club',
+    админка: '/admin', помощь: '/help', музей: '/about', настройки: '/settings',
+  }
+
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault()
-    if (searchQuery.trim()) {
-      router.push('/search?q=' + encodeURIComponent(searchQuery.trim()))
-      setShowSearch(false)
-      setSearchQuery('')
+    const q = searchQuery.trim().toLowerCase()
+    if (!q) return
+    const match = Object.entries(NAV_MAP).find(([key]) => q.includes(key) || key.includes(q))
+    if (match) {
+      router.push(match[1])
+    } else {
+      router.push('/club?search=' + encodeURIComponent(q))
     }
+    setShowSearch(false)
+    setSearchQuery('')
   }
 
   return (
