@@ -52,7 +52,7 @@ export default function HeaderClient() {
       <header className="fixed top-0 left-0 right-0 z-40 h-16 border-b border-border bg-card transition-colors">
         <div className="flex items-center justify-between h-16 px-3 md:px-4 md:ml-12">
           <div className="flex items-center gap-2">
-            <button onClick={() => setMobileMenu(true)} className="md:hidden text-xl p-1" title="Меню">☰</button>
+            <button onClick={() => setMobileMenu(true)} className="md:hidden text-xl p-1" data-tooltip="Меню">☰</button>
             <a href="/" className="text-lg md:text-2xl font-bold text-amber-accent truncate max-w-[180px] md:max-w-none">
               Литературный дом
             </a>
@@ -66,12 +66,12 @@ export default function HeaderClient() {
                   placeholder="Поиск..." onBlur={() => { if (!searchQuery) setShowSearch(false) }} />
               </form>
             ) : (
-              <button onClick={() => setShowSearch(true)} className="px-2 py-1.5 text-sm hover:bg-muted rounded-lg transition" title="Поиск">🔍</button>
+              <button onClick={() => setShowSearch(true)} className="px-2 py-1.5 text-sm hover:bg-muted rounded-lg transition" data-tooltip="Поиск">🔍</button>
             )}
 
             {/* Notifications */}
             <div className="relative" ref={notifRef}>
-              <button onClick={() => setShowNotifs(!showNotifs)} className="px-2 py-1.5 text-sm hover:bg-muted rounded-lg transition relative" title="Уведомления">
+              <button onClick={() => setShowNotifs(!showNotifs)} className="px-2 py-1.5 text-sm hover:bg-muted rounded-lg transition relative" data-tooltip="Уведомления">
                 🔔
               </button>
               {showNotifs && (
@@ -83,7 +83,7 @@ export default function HeaderClient() {
             </div>
 
             {/* Theme */}
-            <button onClick={toggle} className="px-2 py-1.5 text-sm hover:bg-muted rounded-lg transition" title="Сменить тему">
+            <button onClick={toggle} className="px-2 py-1.5 text-sm hover:bg-muted rounded-lg transition" data-tooltip="Сменить тему">
               {theme === 'light' ? '🌙' : '☀️'}
             </button>
 

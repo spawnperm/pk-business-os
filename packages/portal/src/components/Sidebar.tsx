@@ -27,7 +27,7 @@ export default function Sidebar({ mobileOpen = false, onClose = () => {} }: { mo
         {items.map((item) => (
           <a key={`${item.href}-${item.suffix || ''}`} href={item.href} onClick={onClose}
             className={`flex items-center gap-3 px-3 py-2.5 text-sm hover:bg-muted transition-colors whitespace-nowrap ${item.anim}`}
-            title={collapsed && !mobileOpen ? item.label : undefined}>
+            data-tooltip-side={collapsed && !mobileOpen ? item.label : undefined}>
             <span className="text-base shrink-0 w-5 text-center anim-target">{item.icon}</span>
             {(!collapsed || mobileOpen) && <span className="text-foreground truncate">{item.label}{item.suffix ? <span className="text-[10px] text-muted-foreground ml-1">{item.suffix}</span> : ''}</span>}
           </a>
@@ -36,7 +36,7 @@ export default function Sidebar({ mobileOpen = false, onClose = () => {} }: { mo
       <div className="border-t border-border shrink-0">
         <a href="/settings" onClick={onClose}
           className={`flex items-center gap-3 px-3 py-2.5 text-sm hover:bg-muted transition-colors anim-settings-turn ${collapsed && !mobileOpen ? 'justify-center' : ''}`}
-          title={collapsed && !mobileOpen ? 'Настройки' : undefined}>
+          data-tooltip-side={collapsed && !mobileOpen ? 'Настройки' : undefined}>
           <span className="text-base shrink-0 w-5 text-center anim-target">⚙️</span>
           {(!collapsed || mobileOpen) && <span className="text-foreground truncate">Настройки</span>}
         </a>
