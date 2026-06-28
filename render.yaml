@@ -2,6 +2,7 @@ services:
   - type: web
     name: pk-core-api
     runtime: node
+    rootDir: .
     plan: free
     region: frankfurt
     buildCommand: npm install && npm run build
@@ -18,10 +19,11 @@ services:
   - type: web
     name: pk-portal
     runtime: node
+    rootDir: packages/portal
     plan: free
     region: frankfurt
     buildCommand: npm install && npm run build
-    startCommand: cd packages/portal && npx next start
+    startCommand: npx next start
     envVars:
       - key: NODE_VERSION
         value: 22
