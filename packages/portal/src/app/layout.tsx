@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 import { ThemeProvider } from '@/hooks/use-theme';
 import HeaderClient from '@/components/HeaderClient';
+import Breadcrumbs from '@/components/Breadcrumbs';
 
 export const metadata: Metadata = {
   title: 'Литературный дом — Литературный музей Пермского края',
@@ -15,9 +16,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="min-h-screen flex flex-col bg-background text-foreground">
         <ThemeProvider>
           <HeaderClient />
-          <main className="flex-1 pt-16 md:ml-12">
-            {children}
-          </main>
+          <div className="pt-16 md:ml-12">
+            <Breadcrumbs />
+            <main className="flex-1">
+              {children}
+            </main>
+          </div>
         </ThemeProvider>
       </body>
     </html>

@@ -1,16 +1,35 @@
 'use client'
 import { useTheme } from '@/hooks/use-theme'
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
+import { useRouter } from 'next/navigation'
 import Sidebar from './Sidebar'
 
 export default function HeaderClient() {
   const { theme, toggle } = useTheme()
   const [user, setUser] = useState<string | null>(null)
   const [mobileMenu, setMobileMenu] = useState(false)
+  const [showSearch, setShowSearch] = useState(false)
+  const [searchQuery, setSearchQuery] = useState('')
+  const [showNotifs, setShowNotifs] = useState(false)
+  const searchRef = useRef<HTMLInputElement>(null)
+  const notifRef = useRef<HTMLDivElement>(null)
+  const router = useRouter()
 
   useEffect(() => {
     const u = localStorage.getItem('pk_user')
     if (u) setUser(u)
+  }, [])
+
+  useEffect(() => {
+    if (showSearch && searchRef.current) searchRef.current.focus()
+  }, [showSearch])
+
+  useEffect(() => {
+    const handleClick = (e: MouseEvent) => {
+      if (notifRef.current && !notifRef.current.contains(e.target as Node)) setShowNotifs(false)
+    }
+    document.addEventListener('mousedown', handleClick)
+    return () => document.removeEventListener('mousedown', handleClick)
   }, [])
 
   const logout = () => {
@@ -19,21 +38,56 @@ export default function HeaderClient() {
     setUser(null)
   }
 
+  const handleSearch = (e: React.FormEvent) => {
+    e.preventDefault()
+    if (searchQuery.trim()) {
+      router.push('/search?q=' + encodeURIComponent(searchQuery.trim()))
+      setShowSearch(false)
+      setSearchQuery('')
+    }
+  }
+
   return (
     <>
       <header className="fixed top-0 left-0 right-0 z-40 h-16 border-b border-border bg-card transition-colors">
         <div className="flex items-center justify-between h-16 px-3 md:px-4 md:ml-12">
           <div className="flex items-center gap-2">
-            {/* Mobile menu button */}
             <button onClick={() => setMobileMenu(true)} className="md:hidden text-xl p-1" title="Меню">☰</button>
             <a href="/" className="text-lg md:text-2xl font-bold text-amber-accent truncate max-w-[180px] md:max-w-none">
               Литературный дом
             </a>
           </div>
-          <div className="flex items-center gap-2 md:gap-3 shrink-0">
-            <button onClick={toggle} className="px-2 md:px-3 py-1.5 rounded-lg text-sm hover:bg-muted transition" title="Сменить тему">
+          <div className="flex items-center gap-1.5 md:gap-2.5 shrink-0">
+            {/* Search */}
+            {showSearch ? (
+              <form onSubmit={handleSearch} className="flex items-center">
+                <input ref={searchRef} value={searchQuery} onChange={e => setSearchQuery(e.target.value)}
+                  className="w-32 md:w-48 px-3 py-1.5 text-sm border border-input rounded-lg bg-background text-foreground outline-none focus:ring-1 focus:ring-amber-accent"
+                  placeholder="Поиск..." onBlur={() => { if (!searchQuery) setShowSearch(false) }} />
+              </form>
+            ) : (
+              <button onClick={() => setShowSearch(true)} className="px-2 py-1.5 text-sm hover:bg-muted rounded-lg transition" title="Поиск">🔍</button>
+            )}
+
+            {/* Notifications */}
+            <div className="relative" ref={notifRef}>
+              <button onClick={() => setShowNotifs(!showNotifs)} className="px-2 py-1.5 text-sm hover:bg-muted rounded-lg transition relative" title="Уведомления">
+                🔔
+              </button>
+              {showNotifs && (
+                <div className="absolute right-0 top-full mt-2 w-72 bg-card border border-border rounded-xl shadow-lg p-4 z-50">
+                  <p className="text-sm font-medium text-foreground mb-2">Уведомления</p>
+                  <p className="text-xs text-muted-foreground">Новых уведомлений нет</p>
+                </div>
+              )}
+            </div>
+
+            {/* Theme */}
+            <button onClick={toggle} className="px-2 py-1.5 text-sm hover:bg-muted rounded-lg transition" title="Сменить тему">
               {theme === 'light' ? '🌙' : '☀️'}
             </button>
+
+            {/* Auth */}
             {user ? (
               <div className="flex items-center gap-1 md:gap-2">
                 <a href="/settings" className="text-xs md:text-sm text-muted-foreground hover:text-foreground transition truncate max-w-[80px] md:max-w-none">{user}</a>
