@@ -18,6 +18,8 @@ const LABELS: Record<string, string> = {
   'about': 'О музее',
   'settings': 'Настройки',
   'social': 'Лента',
+  'graph': 'Граф литературы',
+  'research': 'Deep Research',
 }
 
 export default function Breadcrumbs() {
