@@ -14,12 +14,20 @@ const LABELS: Record<string, string> = {
   'store': 'Магазин',
   'club': 'Книжная полка',
   'admin': 'Админка',
+  'members': 'Читатели',
+  'inbox': 'Предложения',
+  'plugins': 'Плагины',
+  'tenants': 'Федерация',
+  'providers': 'AI-провайдеры',
   'help': 'Помощь',
   'about': 'О музее',
   'settings': 'Настройки',
   'social': 'Лента',
   'graph': 'Граф литературы',
   'research': 'Deep Research',
+  'documents': 'Документы',
+  'providers': 'AI-провайдеры',
+  'tenants': 'Федерация',
 }
 
 export default function Breadcrumbs() {

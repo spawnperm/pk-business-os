@@ -3,6 +3,7 @@ import { useState } from 'react'
 
 const items = [
   { href: '/chat', label: 'Чат', anim: 'anim-chat-wiggle', icon: '💬' },
+  { href: '/documents', label: 'Документы', anim: 'anim-events-flip', icon: '📄' },
   { href: '/graph', label: 'Граф', anim: 'anim-achieve-glow', icon: '🕸️' },
   { href: '/research', label: 'Deep Research', anim: 'anim-search-pulse', icon: '🔬' },
   { href: '/chat', label: 'Чат', anim: 'anim-chat-glow', icon: '💬', suffix: '+✨' },
