@@ -9,7 +9,10 @@ describe('GlobalExceptionFilter', () => {
   let mockRequest: any;
   let mockHost: any;
 
+  let originalEnv: string | undefined;
+
   beforeEach(() => {
+    originalEnv = process.env.NODE_ENV;
     mockJson = jest.fn();
     mockStatus = jest.fn().mockReturnValue({ json: mockJson });
     mockResponse = { status: mockStatus };
@@ -21,6 +24,10 @@ describe('GlobalExceptionFilter', () => {
       }),
     };
     filter = new GlobalExceptionFilter();
+  });
+
+  afterEach(() => {
+    process.env.NODE_ENV = originalEnv;
   });
 
   it('should return 500 with stack in dev mode', () => {
