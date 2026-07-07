@@ -27,11 +27,15 @@ model BusinessObject {
   id         String     @id @default(uuid())
   typeId     String
   type       ObjectType @relation(fields: [typeId], references: [id])
+  tenantId   String     @default("lit_house")
   attributes Json       @default("{}")
   createdAt  DateTime   @default(now())
   updatedAt  DateTime   @updatedAt
   events     Event[]
   decisions  Decision[]
+  @@index([typeId])
+  @@index([tenantId])
+  @@index([createdAt])
   @@map("business_objects")
   @@schema("pk")
 }
@@ -42,9 +46,14 @@ model Event {
   object    BusinessObject? @relation(fields: [objectId], references: [id])
   action    String
   actor     String
+  tenantId  String          @default("lit_house")
   summary   String?
   metadata  Json?
   createdAt DateTime        @default(now())
+  @@index([objectId])
+  @@index([tenantId])
+  @@index([action])
+  @@index([createdAt])
   @@map("events")
   @@schema("pk")
 }
@@ -56,12 +65,19 @@ model Decision {
   field      String
   oldValue   Json?
   newValue   Json
-  reason     String
-  proposedBy String
+  reason           String
+  rationale        String?
+  sourceEventId    String?
+  ruleId           String?
+  proposedBy       String
+  proposedByAgent  String?
   approvedBy String?
   status     String          @default("pending")
   validUntil DateTime?
   createdAt  DateTime        @default(now())
+  @@index([objectId])
+  @@index([status])
+  @@index([objectId, status])
   @@map("decisions")
   @@schema("pk")
 }
