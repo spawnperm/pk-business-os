@@ -235,3 +235,21 @@ model AiDocumentChunk {
   @@map("ai_document_chunks")
   @@schema("pk_ai")
 }
+
+model AiAgent {
+  id            String   @id @default(uuid())
+  tenantKey     String
+  role          String
+  type          String   @default("vertical")
+  autonomyLevel Int      @default(1)
+  tools         Json     @default("[]")
+  instructions  String?
+  config        Json     @default("{}")
+  isActive      Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  @@index([tenantKey, role])
+  @@index([tenantKey, isActive])
+  @@map("ai_agents")
+  @@schema("pk_ai")
+}
