@@ -2,6 +2,7 @@ import { Controller, Get, Post, Body } from '@nestjs/common';
 import { PrismaService } from '../common/prisma.service';
 import { PluginRegistryService } from './plugin-registry.service';
 import { PluginLoaderService } from './plugin-loader.service';
+import { ActivatePluginDto } from '../common/dto/activate-plugin.dto';
 
 @Controller('admin/plugins')
 export class PluginAdminController {
@@ -23,7 +24,7 @@ export class PluginAdminController {
   }
 
   @Post('activate')
-  async activate(@Body() dto: { tenant: string; plugins: string[] }) {
+  async activate(@Body() dto: ActivatePluginDto) {
     const result = await this.loader.activateForTenant(dto.tenant, dto.plugins);
     return { status: 'ok', tenant: dto.tenant, activated: result.length };
   }

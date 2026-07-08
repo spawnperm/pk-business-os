@@ -41,7 +41,7 @@ export default function HeaderClient() {
   const NAV_MAP: Record<string, string> = {
     лента: '/social', чат: '/chat', библиотекарь: '/chat', wiki: '/wiki',
     друзья: '/friends', достижения: '/achievements', рецензии: '/reviews',
-    профиль: '/profile/ffb6524e-e917-4459-bca6-0ff3ccc75764', поиск: '/search',
+    профиль: '/profile/me', поиск: '/search',
     события: '/events', магазин: '/store', книжная: '/club', полка: '/club',
     админка: '/admin', помощь: '/help', музей: '/about', настройки: '/settings',
   }

@@ -1,3 +1,7 @@
+# Портал — Литературный дом (Static Export)
+# Поскольку next.config.js использует output: 'export',
+# собираем статику и раздаём через nginx.
+
 FROM node:22-alpine AS builder
 WORKDIR /app
 COPY package.json package-lock.json ./
@@ -5,12 +9,11 @@ RUN npm ci
 COPY . .
 RUN npm run build
 
-FROM node:22-alpine AS runner
-WORKDIR /app
-COPY --from=builder /app/.next ./.next
-COPY --from=builder /app/node_modules ./node_modules
-COPY --from=builder /app/package.json ./
-COPY --from=builder /app/public ./public
-COPY --from=builder /app/next.config.js ./
-EXPOSE 3000
-CMD ["npm", "start"]
+FROM nginx:1.27-alpine AS runner
+RUN adduser -D -u 1001 pkuser
+COPY --from=builder /app/out /usr/share/nginx/html
+COPY --from=builder /app/public/favicon.svg /usr/share/nginx/html/favicon.svg
+RUN chown -R pkuser:pkuser /usr/share/nginx/html
+USER pkuser
+EXPOSE 8080
+CMD ["nginx", "-g", "daemon off;"]

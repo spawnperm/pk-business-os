@@ -5,16 +5,22 @@ interface AnthropicConfig {
   baseUrl?: string;
 }
 
+/** LLM provider using the Anthropic API. */
 export class AnthropicProvider implements ILLMProvider {
   readonly name = 'anthropic';
   private apiKey: string;
   private baseUrl: string;
 
+  /** @param config - Optional overrides for API key and base URL. */
   constructor(config?: AnthropicConfig) {
     this.apiKey = config?.apiKey ?? process.env.ANTHROPIC_API_KEY ?? '';
     this.baseUrl = config?.baseUrl ?? 'https://api.anthropic.com/v1';
   }
 
+  /**
+   * Send a non-streaming messages request.
+   * @throws If the API returns a non-OK status or an unexpected response format.
+   */
   async complete(opts: ChatCompletionOptions): Promise<string> {
     const response = await fetch(`${this.baseUrl}/messages`, {
       method: 'POST',
@@ -40,6 +46,12 @@ export class AnthropicProvider implements ILLMProvider {
     return content;
   }
 
+  /**
+   * Send a streaming messages request.
+   * @param onChunk - Callback invoked with each text delta.
+   * @returns The full concatenated response text.
+   * @throws If the API returns a non-OK status.
+   */
   async stream(
     opts: ChatCompletionOptions,
     onChunk: (chunk: string) => void,

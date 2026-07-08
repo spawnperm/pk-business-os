@@ -1,3 +1,10 @@
+import { createMetadata } from '@/lib/metadata';
+
+export const metadata = createMetadata({
+  title: 'О музее',
+  description: 'Литературный музей Пермского края — пространство, где оживает слово. История, коллекции и деятельность музея.',
+});
+
 export default function AboutPage() {
   return (
     <div className="container mx-auto px-4 py-8 max-w-3xl">

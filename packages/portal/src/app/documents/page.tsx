@@ -22,7 +22,9 @@ export default function DocumentsPage() {
           headers: { 'Content-Type': 'application/json', 'X-Tenant': 'lit_house' },
           body: JSON.stringify({ sourcePath: file.name, content: text.slice(0, 10000) }),
         })
-      } catch {}
+      } catch (err) {
+        console.error('Failed to ingest document:', err)
+      }
     }
     if (fileRef.current) fileRef.current.value = ''
   }
@@ -43,7 +45,9 @@ export default function DocumentsPage() {
         setLoading(false)
         return
       }
-    } catch {}
+    } catch (err) {
+      console.error('Failed to query RAG:', err)
+    }
 
     // Fallback: simple answer
     setAnswer(`По вашему вопросу «${question}» найдено ${docs.length} документов. Подключите AI-провайдера для полноценного RAG-ответа с цитатами.`)

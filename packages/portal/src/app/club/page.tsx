@@ -2,6 +2,12 @@
 import { Suspense } from 'react'
 import { useState, useMemo } from 'react'
 import { useSearchParams } from 'next/navigation'
+import { createMetadata } from '@/lib/metadata';
+
+export const metadata = createMetadata({
+  title: 'Книжная полка',
+  description: 'Виртуальная книжная полка с произведениями русских и зарубежных классиков.',
+});
 
 const AUTHORS = [
   {

@@ -9,6 +9,7 @@ services:
     volumes:
       - pgdata:/var/lib/postgresql/data
       - ./infra/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql
+      - ./infra/postgres/backup.sh:/usr/local/bin/backup.sh:ro
     env_file: ../../.env
     environment:
       POSTGRES_DB: ${PG_DB}
@@ -17,11 +18,18 @@ services:
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${PG_USER} -d ${PG_DB}"]
       interval: 10s
+      timeout: 5s
+      retries: 5
+    deploy:
+      resources:
+        limits:
+          cpus: "1"
+          memory: "512M"
     networks:
       - pk-network
 
   minio:
-    image: quay.io/minio/minio:latest
+    image: quay.io/minio/minio:RELEASE.2025-04-08T15-58-15Z
     container_name: pk-minio
     restart: unless-stopped
     volumes:
@@ -46,6 +54,11 @@ services:
     env_file: ../../.env
     environment:
       DATABASE_URL: postgresql://${PG_USER}:${PG_PASSWORD}@postgres:5432/${PG_DB}?schema=pk
+    deploy:
+      resources:
+        limits:
+          cpus: "1"
+          memory: "512M"
     networks:
       - pk-network
 
@@ -56,12 +69,14 @@ services:
     container_name: pk-portal
     restart: unless-stopped
     ports:
-      - "127.0.0.1:3000:3000"
+      - "127.0.0.1:8080:8080"
     depends_on:
       core-api: { condition: service_started }
-    environment:
-      CORE_API_URL: http://core-api:4000
-      NEXT_PUBLIC_CORE_API_URL: https://${DOMAIN}/api
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: "128M"
     networks:
       - pk-network
 

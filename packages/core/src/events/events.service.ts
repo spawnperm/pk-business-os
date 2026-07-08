@@ -5,9 +5,9 @@ import { PrismaService } from '../common/prisma.service';
 export class EventsService {
   constructor(private readonly prisma: PrismaService) {}
 
-  async record(objectId: string, action: string, actor: string, summary?: string, metadata?: any) {
+  async record(objectId: string, action: string, actor: string, summary?: string, metadata?: any, tenantId?: string) {
     return this.prisma.event.create({
-      data: { objectId, action, actor, summary, metadata },
+      data: { objectId, action, actor, summary, metadata, ...(tenantId ? { tenantId } : {}) },
     });
   }
 

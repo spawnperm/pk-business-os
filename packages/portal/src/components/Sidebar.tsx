@@ -11,7 +11,7 @@ const items = [
   { href: '/friends', label: 'Друзья', anim: 'anim-friends-bump', icon: '👥' },
   { href: '/achievements', label: 'Достижения', anim: 'anim-achieve-glow', icon: '🏆' },
   { href: '/reviews', icon: '⭐', label: 'Рецензии', anim: 'anim-review-sparkle' },
-  { href: '/profile/ffb6524e-e917-4459-bca6-0ff3ccc75764', icon: '👤', label: 'Профиль', anim: 'anim-profile-shake' },
+  { href: '/profile/me', icon: '👤', label: 'Профиль', anim: 'anim-profile-shake' },
   { href: '/search', icon: '🔍', label: 'Поиск', anim: 'anim-search-pulse' },
   { href: '/events', icon: '🎟️', label: 'События', anim: 'anim-events-flip' },
   { href: '/store', icon: '🛒', label: 'Магазин', anim: 'anim-store-sway' },

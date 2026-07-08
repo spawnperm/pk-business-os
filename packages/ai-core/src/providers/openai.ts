@@ -5,16 +5,22 @@ interface OpenAIConfig {
   baseUrl?: string;
 }
 
+/** LLM provider using the OpenAI API. */
 export class OpenAIProvider implements ILLMProvider {
   readonly name = 'openai';
   private apiKey: string;
   private baseUrl: string;
 
+  /** @param config - Optional overrides for API key and base URL. */
   constructor(config?: OpenAIConfig) {
     this.apiKey = config?.apiKey ?? process.env.OPENAI_API_KEY ?? '';
     this.baseUrl = config?.baseUrl ?? 'https://api.openai.com/v1';
   }
 
+  /**
+   * Send a non-streaming chat completion request.
+   * @throws If the API returns a non-OK status or an unexpected response format.
+   */
   async complete(opts: ChatCompletionOptions): Promise<string> {
     const response = await fetch(`${this.baseUrl}/chat/completions`, {
       method: 'POST',
@@ -39,6 +45,12 @@ export class OpenAIProvider implements ILLMProvider {
     return content;
   }
 
+  /**
+   * Send a streaming chat completion request.
+   * @param onChunk - Callback invoked with each text delta.
+   * @returns The full concatenated response text.
+   * @throws If the API returns a non-OK status.
+   */
   async stream(
     opts: ChatCompletionOptions,
     onChunk: (chunk: string) => void,

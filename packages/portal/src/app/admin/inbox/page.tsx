@@ -1,12 +1,15 @@
+const API = process.env.NEXT_PUBLIC_CORE_API_URL || 'http://localhost:4000'
+
 async function getProposals() {
   try {
-    const res = await fetch('http://localhost:4000/api/v1/lit_house/inbox/pending', {
+    const res = await fetch(`${API}/api/v1/lit_house/inbox/pending`, {
       headers: { 'X-Tenant': 'lit_house' },
       cache: 'no-store',
     });
     if (!res.ok) return [];
     return res.json();
-  } catch {
+  } catch (err) {
+    console.error('Failed to fetch proposals:', err);
     return [];
   }
 }

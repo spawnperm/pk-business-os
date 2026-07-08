@@ -1,12 +1,14 @@
-import { Module, NestModule, MiddlewareConsumer } from '@nestjs/common';
+import { Module, NestModule, MiddlewareConsumer, Global } from '@nestjs/common';
+import { TenantContext } from './tenant-context';
 import { TenantService } from './tenant.service';
 import { TenantMiddleware } from './tenant.middleware';
 import { TenantAdminController } from './tenant-admin.controller';
 
+@Global()
 @Module({
   controllers: [TenantAdminController],
-  providers: [TenantService],
-  exports: [TenantService],
+  providers: [TenantContext, TenantService],
+  exports: [TenantContext, TenantService],
 })
 export class TenantModule implements NestModule {
   configure(consumer: MiddlewareConsumer) {

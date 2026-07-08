@@ -3,11 +3,17 @@ import { OpenAIProvider } from './providers/openai';
 import { AnthropicProvider } from './providers/anthropic';
 import { OllamaProvider } from './providers/ollama';
 
+/** Configuration for registering a provider with the gateway. */
 export interface ProviderConfig {
+  /** Provider identifier (e.g. 'openai', 'anthropic', 'ollama'). */
   name: string;
+  /** API key for authentication. */
   apiKey?: string;
+  /** Base URL for the provider API. */
   baseUrl?: string;
+  /** Default model to use for this provider. */
   model: string;
+  /** Priority order (lower values are preferred). */
   priority: number;
 }
 
@@ -19,10 +25,16 @@ const PROVIDER_MAP: Record<string, ProviderConstructor> = {
   ollama: OllamaProvider,
 };
 
+/** Gateway that routes completion requests to configured LLM providers by priority. */
 export class AiGateway {
   private providers: Map<string, ILLMProvider> = new Map();
   private priorities: { name: string; model: string; priority: number }[] = [];
 
+  /**
+   * Configure providers with their respective settings.
+   * Providers are sorted by priority (lower = preferred).
+   * @throws If an unknown provider name is given.
+   */
   configure(configs: ProviderConfig[]): void {
     this.providers.clear();
     this.priorities = [];
@@ -43,6 +55,10 @@ export class AiGateway {
     }
   }
 
+  /**
+   * Send a completion request to the highest-priority (or preferred) provider.
+   * @throws If no configured provider is available.
+   */
   async complete(
     opts: Omit<ChatCompletionOptions, 'model'> & { model?: string; preferredProvider?: string },
   ): Promise<string> {
@@ -60,6 +76,12 @@ export class AiGateway {
     return selected.provider.complete(providerOpts);
   }
 
+  /**
+   * Send a streaming completion request to the highest-priority (or preferred) provider.
+   * @param onChunk - Callback invoked with each text chunk as it arrives.
+   * @returns The full concatenated response text.
+   * @throws If no configured provider is available.
+   */
   async stream(
     opts: Omit<ChatCompletionOptions, 'model'> & { model?: string; preferredProvider?: string },
     onChunk: (chunk: string) => void,

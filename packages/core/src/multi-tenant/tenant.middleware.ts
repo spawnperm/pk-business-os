@@ -1,15 +1,19 @@
 import { Injectable, NestMiddleware } from '@nestjs/common';
 import { Request, Response, NextFunction } from 'express';
-import { TenantService } from './tenant.service';
+import { TenantContext } from './tenant-context';
 
 @Injectable()
 export class TenantMiddleware implements NestMiddleware {
-  constructor(private readonly tenant: TenantService) {}
+  constructor(private readonly ctx: TenantContext) {}
 
   use(req: Request, _res: Response, next: NextFunction) {
     const tenantKey = (req.headers['x-tenant'] as string) || 'lit_house';
-    const tenant = this.tenant.resolve(tenantKey);
+    // Also set on req for backward compatibility
+    const tenant = this.ctx.resolve(tenantKey);
     (req as any).tenant = tenant;
-    next();
+    // Run request in tenant context via AsyncLocalStorage
+    this.ctx.runWithTenant(tenantKey, async () => {
+      next();
+    });
   }
 }

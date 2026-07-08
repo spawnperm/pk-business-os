@@ -23,11 +23,11 @@ export class TenantService implements OnModuleInit {
     }
   }
 
-  resolve(tenantKey?: string): { id: string; schema: string } {
+  resolve(tenantKey?: string): { id: string; key: string; schema: string } {
     const key = tenantKey || 'lit_house';
     const entry = this.cache.get(key);
-    if (!entry) return { id: '', schema: 'pk' };
-    return entry;
+    if (!entry) return { id: '', key, schema: 'pk' };
+    return { ...entry, key };
   }
 
   getSchema(tenantKey?: string): string {

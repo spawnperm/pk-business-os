@@ -1,9 +1,12 @@
 import { AiGateway } from 'ai-core';
 import { WikiStorage } from './wiki.engine';
 
+/** Checks wiki integrity: orphan pages and contradictions across pages. */
 export class WikiLinter {
+  /** @param gateway - AI gateway used for contradiction detection. */
   constructor(private gateway: AiGateway, private storage: WikiStorage) {}
 
+  /** Lint the wiki: returns a list of issues (orphan pages, contradictions). */
   async lint(): Promise<string[]> {
     const issues: string[] = [];
     const pages = await this.storage.listPages();

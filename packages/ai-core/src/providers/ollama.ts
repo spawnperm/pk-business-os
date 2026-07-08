@@ -4,14 +4,20 @@ interface OllamaConfig {
   baseUrl?: string;
 }
 
+/** LLM provider using a local Ollama instance. */
 export class OllamaProvider implements ILLMProvider {
   readonly name = 'ollama';
   private baseUrl: string;
 
+  /** @param config - Optional override for the Ollama base URL. */
   constructor(config?: OllamaConfig) {
     this.baseUrl = config?.baseUrl ?? 'http://localhost:11434';
   }
 
+  /**
+   * Send a non-streaming chat request.
+   * @throws If the API returns a non-OK status or an unexpected response format.
+   */
   async complete(opts: ChatCompletionOptions): Promise<string> {
     const response = await fetch(`${this.baseUrl}/api/chat`, {
       method: 'POST',
@@ -36,6 +42,12 @@ export class OllamaProvider implements ILLMProvider {
     return content;
   }
 
+  /**
+   * Send a streaming chat request.
+   * @param onChunk - Callback invoked with each text chunk.
+   * @returns The full concatenated response text.
+   * @throws If the API returns a non-OK status.
+   */
   async stream(
     opts: ChatCompletionOptions,
     onChunk: (chunk: string) => void,

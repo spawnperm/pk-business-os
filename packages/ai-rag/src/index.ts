@@ -1,6 +1,12 @@
-export { RagEngine } from './rag.engine.ts';
-export { chunkText } from './chunker.ts';
-export { OpenAIEmbedder } from './embedder.ts';
-export type { Embedder } from './embedder.ts';
-export type { DocumentStore, ChunkResult } from './retriever.ts';
-export type { Chunk } from './chunker.ts';
+/**
+ * ai-rag — A minimal retrieval-augmented generation library.
+ *
+ * Provides document chunking, OpenAI-based embedding, vector-store search,
+ * and an engine that ties them together with an LLM gateway.
+ */
+export { RagEngine } from './rag.engine';
+export { chunkText } from './chunker';
+export { OpenAIEmbedder } from './embedder';
+export type { Embedder } from './embedder';
+export type { DocumentStore, ChunkResult } from './retriever';
+export type { Chunk } from './chunker';

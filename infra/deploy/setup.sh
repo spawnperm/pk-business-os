@@ -39,6 +39,18 @@ ufw allow 80/tcp
 ufw allow 443/tcp
 ufw --force enable
 
+# 7. Install backup cron job
+cat > /etc/cron.d/pk-backup << 'EOF'
+0 3 * * * pk docker exec pk-postgres /usr/local/bin/backup.sh >> /var/log/pk-backup.log 2>&1
+EOF
+chmod 644 /etc/cron.d/pk-backup
+
+# 8. Setup automatic SSL renewal
+cat > /etc/cron.d/pk-certbot << 'EOF'
+0 12 * * * root docker compose -f /opt/pk/infra/deploy/docker-compose.prod.yml run --rm certbot renew && docker exec pk-nginx nginx -s reload
+EOF
+chmod 644 /etc/cron.d/pk-certbot
+
 echo "=== Setup Complete ==="
 echo "Next steps:"
 echo "  1. Copy your SSH key: ssh-copy-id pk@<server-ip>"
@@ -46,3 +58,4 @@ echo "  2. Clone repo: git clone https://github.com/YOUR_ORG/pk /opt/pk"
 echo "  3. Copy .env: cp /opt/pk/.env.example /opt/pk/.env"
 echo "  4. Start: cd /opt/pk && docker compose -f infra/deploy/docker-compose.prod.yml up -d"
 echo "  5. Get SSL cert: docker compose -f infra/deploy/docker-compose.prod.yml run --rm certbot certonly --webroot -w /var/www/certbot -d yourdomain.com"
+echo "  6. DB backups run daily at 3 AM via cron"

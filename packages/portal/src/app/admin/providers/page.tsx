@@ -33,7 +33,9 @@ export default function ProvidersPage() {
           headers: { 'Content-Type': 'application/json', 'X-Tenant': 'lit_house' },
           body: JSON.stringify({ tenant: 'lit_house', plugins: ['ai'] }),
         })
-      } catch {}
+      } catch (err) {
+        console.error('Failed to activate provider plugin:', err)
+      }
     }
     alert('Настройки сохранены (локально)')
   }

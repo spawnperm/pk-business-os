@@ -22,7 +22,9 @@ export default function TenantsPage() {
       if (res.ok) {
         setTenants(prev => [...prev, { ...newTenant, status: 'active', plugins: 0 }])
       }
-    } catch {} // fallback: add locally
+    } catch (err) {
+      console.error('Failed to create tenant via API:', err)
+    } // fallback: add locally
     setTenants(prev => {
       if (prev.find(t => t.key === newTenant.key)) return prev
       return [...prev, { ...newTenant, status: 'active', plugins: 0 }]
