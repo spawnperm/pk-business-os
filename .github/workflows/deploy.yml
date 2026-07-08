@@ -59,7 +59,7 @@ jobs:
         uses: docker/setup-buildx-action@v3
 
       - name: Build and push core-api
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: packages/core
           push: true
@@ -70,7 +70,7 @@ jobs:
             ${{ env.REGISTRY }}/${{ env.IMAGE_CORE }}:${{ github.sha }}
 
       - name: Build and push portal
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: packages/portal
           push: true
