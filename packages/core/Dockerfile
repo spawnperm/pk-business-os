@@ -1,11 +1,11 @@
-FROM node:22-alpine AS builder
+FROM node:26-alpine AS builder
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .
 RUN npx prisma generate && npm run build
 
-FROM node:22-alpine AS runner
+FROM node:26-alpine AS runner
 RUN addgroup -S pk && adduser -S -D -G pk pkuser
 WORKDIR /app
 COPY --from=builder /app/dist ./dist
