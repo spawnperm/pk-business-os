@@ -2,7 +2,7 @@
 # Поскольку next.config.js использует output: 'export',
 # собираем статику и раздаём через nginx.
 
-FROM node:22-alpine AS builder
+FROM node:26-alpine AS builder
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
