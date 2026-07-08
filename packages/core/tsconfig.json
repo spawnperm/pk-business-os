@@ -1,4 +1,5 @@
 {
+  "extends": "../../tsconfig.json",
   "compilerOptions": {
     "module": "commonjs",
     "declaration": true,
@@ -11,6 +12,6 @@
       "@prisma/client": ["./generated/client/client"]
     },
     "skipLibCheck": true,
-    "strictNullChecks": true
+    "allowJs": true
   }
 }

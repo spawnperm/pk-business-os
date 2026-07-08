@@ -44,7 +44,7 @@ export class AiGateway {
   }
 
   async complete(
-    opts: ChatCompletionOptions & { preferredProvider?: string },
+    opts: Omit<ChatCompletionOptions, 'model'> & { model?: string; preferredProvider?: string },
   ): Promise<string> {
     const selected = this.selectProvider(opts.preferredProvider);
     if (!selected) throw new Error('No configured provider available');
@@ -61,7 +61,7 @@ export class AiGateway {
   }
 
   async stream(
-    opts: ChatCompletionOptions & { preferredProvider?: string },
+    opts: Omit<ChatCompletionOptions, 'model'> & { model?: string; preferredProvider?: string },
     onChunk: (chunk: string) => void,
   ): Promise<string> {
     const selected = this.selectProvider(opts.preferredProvider);
