@@ -1,11 +1,5 @@
 "use client"
 import { useState } from "react"
-import { createMetadata } from '@/lib/metadata';
-
-export const metadata = createMetadata({
-  title: 'События',
-  description: 'Календарь событий Литературного дома — лекции, мастер-классы, концерты и встречи.',
-});
 
 const EVENTS = [
   { date: "15 июл", title: "Поэтический вечер «Серебряный век»", desc: "Чтение стихов Блока, Ахматовой, Цветаевой в исполнении актёров пермских театров", time: "19:00", price: "300 ₽" },

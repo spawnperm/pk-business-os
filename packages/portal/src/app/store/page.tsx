@@ -1,11 +1,5 @@
 "use client"
 import { useState } from "react"
-import { createMetadata } from '@/lib/metadata';
-
-export const metadata = createMetadata({
-  title: 'Магазин',
-  description: 'Сувениры, книги и подарки в магазине Литературного музея Пермского края.',
-});
 
 const PRODUCTS = [
   { id: 1, name: "Книга «Пермь литературная»", price: "850 ₽", desc: "Сборник очерков о писателях и поэтах Пермского края", badge: "Хит" },

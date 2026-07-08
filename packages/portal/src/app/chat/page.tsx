@@ -1,11 +1,5 @@
 'use client'
 import { useState, useRef, useEffect } from 'react'
-import { createMetadata } from '@/lib/metadata';
-
-export const metadata = createMetadata({
-  title: 'Библиотекарь',
-  description: 'AI-помощник по русской литературе. Спросите о книгах, авторах и произведениях.',
-});
 
 interface BookData {
   [key: string]: { author: string; year?: string; desc: string }
