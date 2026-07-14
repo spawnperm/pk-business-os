@@ -9,7 +9,7 @@ RUN npm ci
 COPY . .
 RUN npm run build
 
-FROM nginx:1.27-alpine AS runner
+FROM nginx:1.31-alpine AS runner
 RUN adduser -D -u 1001 pkuser
 COPY --from=builder /app/out /usr/share/nginx/html
 COPY --from=builder /app/public/favicon.svg /usr/share/nginx/html/favicon.svg
